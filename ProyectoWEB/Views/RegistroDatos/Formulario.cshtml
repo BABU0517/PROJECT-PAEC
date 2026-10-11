@@ -1,120 +1,223 @@
-<div>
-    <h2>Registro de Agua</h2>
-    <h6>Aquí puedes registrar los movimientos de agua (recolectadas o enviada al huerto) y consultar los registros
-        anteriores</h6>
-        <h5>Nuevo Registro</h5>
-    </h3>
-    <form>
-        <label>¿Quién registrará?</label><br>
-        <select>
-            <option>Selecciona una persona</option>
-        </select><br><br>
-        <label>Tipo de movimiento</label><br>
-        <select>
-            <option>Selecciona un tipo</option>
-        </select><br><br>
+<head>
+    <link rel="stylesheet" href="~/css/stylesheet.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="#" class="nav-item">Inicio</a>
+            <a href="#" class="nav-item active">Registro de agua</a>
+            <a href="#" class="nav-item">Perfil</a>
+        </div>
+        <div class="nav-user">
+            <a href="#" class="nav-item">Usuario</a>
+        </div>
+    </nav>
+
+
+    <div class="main-layout">
+        
+        <div class="left-column">
             
-        <label>Cantidad:</label><br>
-        <input type="number"><br><br>
+            <div class="card-panel">
+                <div class="panel-title">Registro de Agua</div>
+                <div class="panel-subtitle">Aquí puedes registrar los movimientos de agua (recolectada o enviada al huerto) y consultar los registros anteriores.</div>
+                
+                <span class="section-label">Nuevo Registro</span>
+                
+               
+                <form id="waterForm">
+                    <div class="form-group">
+                        <label>¿Quién registrará?</label>
+                        <select id="persona" required>
+                            <option value="">Selecciona una persona</option>
+                            <option value="Sofía Martínez">Sofía Martínez</option>
+                            <option value="Luis Hernández">Luis Hernández</option>
+                            <option value="Ana Torres">Ana Torres</option>
+                            <option value="Carlos Ruiz">Carlos Ruiz</option>
+                        </select>
+                    </div>
 
-        <label>Edificio</label><br>
-        <select>
-            <option>Selecciona un edificio</option>
-        </select><br><br>
+                    <div class="form-group">
+                        <label>Tipo de movimiento</label>
+                        <select id="tipoMovimiento" required>
+                            <option value="">Selecciona un tipo</option>
+                            <option value="Recolectada">Recolectada</option>
+                            <option value="Enviar al huerto">Enviar al huerto</option>
+                        </select>
+                    </div>
 
-        <button type="button">Limpiar</button>
-        <button type="button">Guardar registro</button>
-    </form>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label>Cantidad de litros de agua</label>
+                            <input type="number" id="cantidad" placeholder="Ej. 50" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Edificio</label>
+                            <select id="edificio" required>
+                                <option value="">Selecciona un edificio</option>
+                                <option value="Aulas">Aulas</option>
+                                <option value="Huerto">Huerto</option>
+                            </select>
+                        </div>
+                    </div>
 
-    <br>
-    <h5>Filtros</h5>
-     <label>Rango de fechas</label><br>
-        <select>
-            <option>29/09/2026-30/09/2026</option>
-        </select><br><br>
+                    <div class="button-group">
+                        <button type="button" class="btn btn-light" id="btnLimpiar">Limpiar</button>
+                        <button type="button" class="btn btn-primary" id="btnGuardar">Guardar registro</button>
+                    </div>
+                </form>
+            </div>
 
-         <label>Edificio</label><br>
-        <select>
-            <option>Selecciona un edificio</option>
-        </select><br><br>
 
-      <label>Tipo de movimiento</label><br>
-        <select>
-            <option>Selecciona un tipo</option>
-        </select><br><br>
+            <div class="card-panel">
+                <div class="panel-title">Filtros</div>
+                
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Rango de fechas</label>
+                        <select>
+                            <option>29/09/2026 - 30/09/2026</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de movimiento</label>
+                        <select>
+                            <option>Todos</option>
+                        </select>
+                    </div>
+                </div>
 
-          <label>Edificio</label><br>
-        <select>
-            <option>Selecciona un edificio</option>
-        </select><br><br>
-         <button type="button">Buscar</button>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Edificio</label>
+                        <select>
+                            <option>Todos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Edificio</label>
+                        <select>
+                            <option>Todos</option>
+                        </select>
+                    </div>
+                </div>
 
-        <br><br />
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Persona</th>
-                <th>Cantidad (L)</th>
-                <th>Fecha</th>
-                <th>Tipo de movimiento</th>
-                <th>Edificio</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Sofía Martínez</td>
-                <td>320</td>
-                <td>29/09/2026</td>
-                <td>Recolectada</td>
-                <td>Aulas</td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>Luis Hernández</td>
-                <td>540</td>
-                <td>28/09/2026</td>
-                <td>Enviar al huerto</td>
-                <td>Huerto</td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>Ana Torres</td>
-                <td>180</td>
-                <td>27/09/2026</td>
-                <td>Enviar al huerto</td>
-                <td>Huerto</td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>Carlos Ruiz</td>
-                <td>320</td>
-                <td>29/09/2026</td>
-                <td>Recolectada</td>
-                <td>Aulas</td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>María Lopez</td>
-                <td>600</td>
-                <td>24/09/2026</td>
-                <td>Enviar al huerto</td>
-                <td>Huerto</td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>Jorge Ramírez</td>
-                <td>150</td>
-                <td>23/09/2026</td>
-                <td>Recolectada</td>
-                <td>Aulas</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-primary">Buscar</button>
+                </div>
+            </div>
 
+        </div>
+
+        
+        <div class="right-column">
+            <div class="card-panel">
+                <div class="panel-title" style="margin-bottom: 20px;">Registros de Agua</div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Persona</th>
+                                <th>Cantidad (L)</th>
+                                <th>Fecha</th>
+                                <th>Tipo de movimiento</th>
+                                <th>Edificio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sofía Martínez</td>
+                                <td>320</td>
+                                <td>29/09/2025</td>
+                                <td>Recolectada</td>
+                                <td>Aulas</td>
+                            </tr>
+                            <tr>
+                                <td>Luis Hernández</td>
+                                <td>540</td>
+                                <td>28/09/2025</td>
+                                <td>Enviar al huerto</td>
+                                <td>Huerto</td>
+                            </tr>
+                            <tr>
+                                <td>Ana Torres</td>
+                                <td>180</td>
+                                <td>27/09/2025</td>
+                                <td>Enviar al huerto</td>
+                                <td>Huerto</td>
+                            </tr>
+                            <tr>
+                                <td>Carlos Ruiz</td>
+                                <td>250</td>
+                                <td>26/09/2025</td>
+                                <td>Recolectada</td>
+                                <td>Aulas</td>
+                            </tr>
+                            <tr>
+                                <td>María Lopez</td>
+                                <td>600</td>
+                                <td>24/09/2025</td>
+                                <td>Enviar al huerto</td>
+                                <td>Huerto</td>
+                            </tr>
+                            <tr>
+                                <td>Jorge Ramírez</td>
+                                <td>150</td>
+                                <td>23/09/2025</td>
+                                <td>Recolectada</td>
+                                <td>Aulas</td>
+                            </tr>
+                            <tr>
+                                <td>Valeria Cruz</td>
+                                <td>310</td>
+                                <td>22/09/2025</td>
+                                <td>Recolectada</td>
+                                <td>Aulas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <script>
+        document.getElementById('btnGuardar').addEventListener('click', function () {
+            const persona = document.getElementById('persona').value;
+            const tipoMovimiento = document.getElementById('tipoMovimiento').value;
+            const cantidad = document.getElementById('cantidad').value;
+            const edificio = document.getElementById('edificio').value;
+
+           
+            if (!persona || persona === "Selecciona una persona") {
+                alert("Selecciona quién registrará.");
+                return;
+            }
+            if (!tipoMovimiento || tipoMovimiento === "Selecciona un tipo") {
+                alert("Selecciona el tipo de movimiento.");
+                return;
+            }
+            if (!cantidad || cantidad <= 0) {
+                alert("Ingresa una cantidad válida de litros.");
+                return;
+            }
+            if (!edificio || edificio === "Selecciona un edificio") {
+                alert("Selecciona un edificio.");
+                return;
+            }
+
+            alert("Registro guardado correctamente");
+            // Aquí puedes agregar la lógica para enviar el formulario o limpiar los campos
+        });
+
+        
+        document.getElementById('btnLimpiar').addEventListener('click', function () {
+            document.getElementById('waterForm').reset();
+        });
+    </script>
+</body>
 </html>

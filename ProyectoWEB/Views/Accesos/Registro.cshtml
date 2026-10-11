@@ -1,22 +1,41 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title> Accede a tu cuenta</title>
+    <h3>Accede a tu cuenta</h3>
 </head>
 <body>
 
     <div>
-        <form>
+        <form id="registroForm">
             <label>Usuario</label><br>
-            <input type="text"><br><br>
+            <input type="text" id="txtUsuario"><br><br>
             
             <label>Contraseña:</label><br>
-            <input type="password"><br><br>
+            <input type="password" id="txtPassword"><br><br>
             
-            <button type="button">Ingresar</button>
+            <button type="button" id="btnIngresar">Ingresar</button>
         </form>
     </div>
 
     <hr>
-    </body>
-    </html>
+
+    <script>
+        document.getElementById('btnIngresar').addEventListener('click', function () {
+            const usuario = document.getElementById('txtUsuario').value.trim();
+            const password = document.getElementById('txtPassword').value.trim();
+
+            if (usuario === "") {
+                alert("El campo Usuario no puede estar en blanco.");
+                return;
+            }
+
+            if (password === "") {
+                alert("El campo Contraseña no puede estar en blanco.");
+                return;
+            }
+
+            alert("Validación correcta. ¡Listo para ingresar!");
+        });
+    </script>
+</body>
+</html>
