@@ -37,17 +37,17 @@
 
 <h2>Agregar registro</h2>
 
-<form id="formRegistro">
+<form id="formRegistro" onsubmit="return false;">
     <div>
         <label for="fecha">Fecha:</label>
-        <input type="date" id="fecha" name="fecha" required />
+        <input type="date" id="fecha" name="fecha" />
     </div>
 
     <br />
 
     <div>
         <label for="edificio">Edificio:</label>
-        <select id="edificio" name="edificio" required>
+        <select id="edificio" name="edificio">
             <option value="">Selecciona un edificio</option>
             <option value="Edificio A">Edificio A</option>
             <option value="Edificio B">Edificio B</option>
@@ -60,7 +60,7 @@
 
     <div>
         <label for="movimiento">Movimiento:</label>
-        <select id="movimiento" name="movimiento" required>
+        <select id="movimiento" name="movimiento">
             <option value="">Selecciona un movimiento</option>
             <option value="Recuperada">Recuperada</option>
             <option value="Almacenada">Almacenada</option>
@@ -76,15 +76,14 @@
                id="litros"
                name="litros"
                min="1"
-               step="1"
-               required />
+               step="1" />
     </div>
 
     <br />
 
-    <button type="submit">Agregar registro</button>
+    <button type="button">Agregar registro</button>
 
-    <p id="mensaje" role="status"></p>
+    <p id="mensaje"></p>
 </form>
 
 <hr />
@@ -144,5 +143,3 @@
 <p id="sinResultados" hidden>
     No se encontraron registros.
 </p>
-
-<script src="~/js/agua.js"></script>
