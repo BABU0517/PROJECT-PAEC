@@ -1,0 +1,148 @@
+@{
+    ViewData["Title"] = "Panel de control de agua";
+}
+
+<link rel="stylesheet" href="~/css/agua.css" />
+
+<h1>Panel de control de agua</h1>
+<p>Estadísticas de consumo de agua</p>
+
+<hr />
+
+<h2>Resumen de agua</h2>
+
+<p><strong>Litros recuperados:</strong> 1,250 L</p>
+<p><strong>Litros almacenados:</strong> 850 L</p>
+<p><strong>Litros enviados al huerto:</strong> 400 L</p>
+<p><strong>Total de agua aprovechada:</strong> 2,500 L</p>
+
+<hr />
+
+<h2>Consumo por edificio</h2>
+
+<p>Edificio A: 800 L</p>
+<p>Edificio B: 650 L</p>
+<p>Edificio C: 450 L</p>
+<p>Edificio D: 550 L</p>
+
+<hr />
+
+<h2>Distribución del agua</h2>
+
+<p>Recuperada: 50%</p>
+<p>Almacenada: 34%</p>
+<p>Enviada al huerto: 16%</p>
+
+<hr />
+
+<h2>Agregar registro</h2>
+
+<form id="formRegistro">
+    <div>
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha" name="fecha" required />
+    </div>
+
+    <br />
+
+    <div>
+        <label for="edificio">Edificio:</label>
+        <select id="edificio" name="edificio" required>
+            <option value="">Selecciona un edificio</option>
+            <option value="Edificio A">Edificio A</option>
+            <option value="Edificio B">Edificio B</option>
+            <option value="Edificio C">Edificio C</option>
+            <option value="Edificio D">Edificio D</option>
+        </select>
+    </div>
+
+    <br />
+
+    <div>
+        <label for="movimiento">Movimiento:</label>
+        <select id="movimiento" name="movimiento" required>
+            <option value="">Selecciona un movimiento</option>
+            <option value="Recuperada">Recuperada</option>
+            <option value="Almacenada">Almacenada</option>
+            <option value="Enviada al huerto">Enviada al huerto</option>
+        </select>
+    </div>
+
+    <br />
+
+    <div>
+        <label for="litros">Litros:</label>
+        <input type="number"
+               id="litros"
+               name="litros"
+               min="1"
+               step="1"
+               required />
+    </div>
+
+    <br />
+
+    <button type="submit">Agregar registro</button>
+
+    <p id="mensaje" role="status"></p>
+</form>
+
+<hr />
+
+<h2>Registros recientes</h2>
+
+<div>
+    <label for="buscar">Buscar:</label>
+    <input type="search"
+           id="buscar"
+           placeholder="Escribe para buscar..." />
+</div>
+
+<br />
+
+<table>
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Edificio</th>
+            <th>Movimiento</th>
+            <th>Litros</th>
+        </tr>
+    </thead>
+
+    <tbody id="filas">
+        <tr>
+            <td>2026-10-08</td>
+            <td>Edificio A</td>
+            <td>Recuperada</td>
+            <td>500</td>
+        </tr>
+
+        <tr>
+            <td>2026-10-08</td>
+            <td>Edificio B</td>
+            <td>Almacenada</td>
+            <td>350</td>
+        </tr>
+
+        <tr>
+            <td>2026-10-07</td>
+            <td>Edificio A</td>
+            <td>Enviada al huerto</td>
+            <td>200</td>
+        </tr>
+
+        <tr>
+            <td>2026-10-07</td>
+            <td>Edificio C</td>
+            <td>Recuperada</td>
+            <td>750</td>
+        </tr>
+    </tbody>
+</table>
+
+<p id="sinResultados" hidden>
+    No se encontraron registros.
+</p>
+
+<script src="~/js/agua.js"></script>
