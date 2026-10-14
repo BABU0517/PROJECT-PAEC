@@ -1,0 +1,232 @@
+<div>
+    <h2>Registro de Agua</h2>
+    <h6>Aquí puedes registrar los movimientos de agua (recolectadas o enviada al huerto) y consultar los registros
+        anteriores</h6>
+        <h5>Nuevo Registro</h5>
+
+    <form id="formularioRegistro">
+        <label>¿Quién registrará?</label><br>
+        <select id="persona" required>
+            <option value="">Selecciona una persona</option>
+            <option value="Sofía">Sofía Martínez</option>
+            <option value="Luis">Luis Hernández</option>
+            <option value="Ana">Ana Torres</option>
+        </select>
+        <br><br>
+        <label>Tipo de movimiento</label><br>
+        <select id="tipoMovimiento" required>
+            <option value="">Selecciona un tipo</option>
+            <option value="recolectada">Recolectada</option>
+            <option value="huerto">Enviada al huerto</option>
+        </select> 
+        <br><br>
+    
+        <label>Cantidad (litros):</label><br>
+        <input 
+        type="number"
+        id="cantidad"
+        min="1"
+        step="1"
+        required>
+        <br><br>
+
+        <label>Edificio</label><br>
+        <select id="edificio" required>
+            <option value="">Selecciona un edificio</option>
+            <option value="Aulas">Aulas</option>
+            <option value="Huerto">Huerto</option>
+        </select>
+        <br><br>
+
+        <button type="reset">Limpiar</button>
+        <button type="submit">Guardar registro</button>
+    </form>
+
+    <p id="mensajeValidacion" role="alert"></p>
+
+    <script>
+        const formulario = document.getElementById("formularioRegistro");
+        const mensaje = document.getElementById("mensajeValidacion");
+
+        formulario.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+
+            const cantidad = document.getElementById("cantidad").value;
+
+            if (!formulario.checkValidity()) {
+                mensaje.textContent = "Dato requerido o inválido.Revisa los campos.";
+                formulario.reportValidity();
+                return;
+             }
+
+             if (Number(cantidad) <= 0 || !Number.isInteger(Number(cantidad))) {
+             mensaje.textContent = "La cantidad debe ser un número entero mayor que cero.";
+             return;
+             }
+
+             mensaje.textContent = "Validación correcta.Los datos son válidos.";
+             });
+
+             formulario.addEventListener("reset", function () {
+                mensaje.textContent = "";
+                });
+                </script>
+    <br>
+    <h5>Filtros</h5>
+    <form id="formularioFiltros">
+
+     <label for="fechaInicio">Rango de fechas - Fecha inicial:</label><br>
+     <input type="date" id="fechaInicio">
+     <br><br>
+
+        <label for="fechaFin">Fecha final:</label><br>
+        <input type="date" id="fechaFin">
+        <br><br>
+
+         <label for>filtroEdificio>Edificio:</label>
+        <select id="filtroEdificio">
+            <option value="">Todos los edificios></option>
+            <option value="Aulas">Aulas</option>
+            <option value="Huerto">Huerto</option>
+        </select>
+        <br><br>
+
+      <label for="filtrotipo">Tipo de movimiento:</label><br>
+        <select id="filtroTipo">
+            <option value="">Todos los movimientos</option>
+            <option value="recolectada">Recolectada</option>
+            <option value="huerto">Enviada al huerto</option>
+        </select>
+        <br><br>
+
+>       <button type="submit">Buscar</button>
+        <button type="reset">Limpiar filtros</button>
+
+        </form>
+
+        <p id="mensajeFiltros" role="alert"></p>
+
+        <script>
+            const formularioFiltros =
+            document.getElementById("formularioFiltros");
+
+            const mensajeFiltros = 
+            document.getElementById("mensajeFiltros");
+
+            formularioFiltros.addEventListener("submit", function (evento) {
+                evento.preventDefault();
+
+                const inicio = 
+                document.getElementById("fechaInicio").value;
+
+                const fin =
+                document.getElementById("fechaFin").value;
+
+                if((inicio && !fin) || (!inicio && fin)) {
+                    mensajeFiltros.textContent = 
+                    "Debes indicar ambas fechas para buscar por rango.";
+                    return;
+                }
+
+                if (inicio && fin && inicio > fin) {
+                    mensajeFiltros.textContent =
+                    "La fecha inicial no puede ser posterior a la fecha final.";
+                    return;
+                    }
+
+                    const edificio = document.getElementById("filtroEdificio").value;
+                    const tipo = document.getElementById("filtroTipo").value;
+
+                    document.querySelectorAll(".filaRegistro").forEach(fila => {
+                    const fecha = fila.dataset.fecha;
+
+                    const coincideEdificio =
+                    !edificio || fila.dataset.edificio === edificio;
+
+                   const coincideTipo =
+                   !tipo || fila.dataset.tipo === tipo;
+
+                   const coincideInicio = !inicio || fecha >= inicio;
+                  const coincideFin = !fin || fecha <= fin;
+
+                 fila.style.display =
+                 coincideEdificio && coincideTipo &&
+                 coincideInicio && coincideFin ? "" : "none";
+                 });
+
+                    mensajeFiltros.textContent = 
+                    "Filtros válidos. Puedes continuar con la búsqueda. ";
+                    });
+
+                    formularioFiltros.addEventListener("reset", function () {
+                        mensajeFiltros.textContent = "";
+                        });
+                </script>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Persona</th>
+                <th>Cantidad (L)</th>
+                <th>Fecha</th>
+                <th>Tipo de movimiento</th>
+                <th>Edificio</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-29">
+                <td>Sofía Martínez</td>
+                <td>320</td>
+                <td>29/09/2026</td>
+                <td>Recolectada</td>
+                <td>Aulas</td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-28">
+                <td>Luis Hernández</td>
+                <td>540</td>
+                <td>28/09/2026</td>
+                <td>Enviar al huerto</td>
+                <td>Huerto</td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-27">
+                <td>Ana Torres</td>
+                <td>180</td>
+                <td>27/09/2026</td>
+                <td>Enviar al huerto</td>
+                <td>Huerto</td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-29">
+                <td>Carlos Ruiz</td>
+                <td>320</td>
+                <td>29/09/2026</td>
+                <td>Recolectada</td>
+                <td>Aulas</td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-24">
+                <td>María Lopez</td>
+                <td>600</td>
+                <td>24/09/2026</td>
+                <td>Enviar al huerto</td>
+                <td>Huerto</td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-23">
+                <td>Jorge Ramírez</td>
+                <td>150</td>
+                <td>23/09/2026</td>
+                <td>Recolectada</td>
+                <td>Aulas</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</html>
