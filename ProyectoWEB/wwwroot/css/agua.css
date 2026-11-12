@@ -1,0 +1,146 @@
+/* Diseño general */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f1f3f6;
+}
+
+/* Contenedor principal */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Menú lateral */
+.menu-lateral {
+    width: 210px;
+    background-color: #292d32;
+    color: white;
+    padding: 25px 15px;
+    box-sizing: border-box;
+}
+
+.menu-lateral h2 {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 40px;
+}
+
+.menu-lateral nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.menu-lateral a {
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.menu-lateral a:hover {
+    background-color: #454b52;
+}
+
+/* Contenido */
+.contenido {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Encabezado */
+.encabezado {
+    margin-bottom: 30px;
+}
+
+/* Tarjetas */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.tarjeta h3 {
+    font-size: 15px;
+    color: #555;
+}
+
+.cantidad {
+    font-size: 27px;
+    font-weight: bold;
+    color: #252a30;
+}
+
+.tarjeta span {
+    font-size: 12px;
+    color: #777;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 900px) {
+    .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .menu-lateral {
+        width: 100%;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+}
+/* Espacios para las gráficas */
+.seccion-graficas {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.grafica {
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    min-height: 250px;
+}
+
+.grafica h2 {
+    font-size: 18px;
+    color: #333;
+}
+
+/* Historial */
+.historial {
+    background-color: white;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 25px;
+    min-height: 200px;
+}
+
+.historial h2 {
+    font-size: 18px;
+    color: #333;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 900px) {
+    .seccion-graficas {
+        grid-template-columns: 1fr;
+    }
+}

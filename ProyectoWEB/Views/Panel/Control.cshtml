@@ -4,145 +4,78 @@
 
 <link rel="stylesheet" href="~/css/agua.css" />
 
-<h1>Panel de control de agua</h1>
-<p>Estadísticas de consumo de agua</p>
+<div class="dashboard">
 
-<hr />
+    <!-- Menú lateral -->
+    <aside class="menu-lateral">
+        <h2>Dashboard</h2>
 
-<h2>Resumen de agua</h2>
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="#">Registros</a>
+            <a href="#">Estadísticas</a>
+            <a href="#">Configuración</a>
+            <a href="#">Cerrar sesión</a>
 
-<p><strong>Litros recuperados:</strong> 1,250 L</p>
-<p><strong>Litros almacenados:</strong> 850 L</p>
-<p><strong>Litros enviados al huerto:</strong> 400 L</p>
-<p><strong>Total de agua aprovechada:</strong> 2,500 L</p>
+        </nav>
+    </aside>
 
-<hr />
+    <!-- Contenido principal -->
+    <main class="contenido">
 
-<h2>Consumo por edificio</h2>
+        <header class="encabezado">
+            <h1>Panel de control de agua</h1>
+            <p>Estadísticas de consumo y aprovechamiento de agua</p>
+        </header>
 
-<p>Edificio A: 800 L</p>
-<p>Edificio B: 650 L</p>
-<p>Edificio C: 450 L</p>
-<p>Edificio D: 550 L</p>
+    <!-- Tarjetas informativas -->
+            <section class="tarjetas">
 
-<hr />
+                <div class="tarjeta">
+                    <h3>Agua recolectada</h3>
+                    <p class="cantidad">1,250 L</p>
+                    <span>Total de agua recolectada</span>
+                </div>
 
-<h2>Distribución del agua</h2>
+                <div class="tarjeta">
+                    <h3>Agua almacenada</h3>
+                    <p class="cantidad">850 L</p>
+                    <span>Agua disponible</span>
+                </div>
 
-<p>Recuperada: 50%</p>
-<p>Almacenada: 34%</p>
-<p>Enviada al huerto: 16%</p>
+                <div class="tarjeta">
+                    <h3>Agua enviada al huerto</h3>
+                    <p class="cantidad">400 L</p>
+                    <span>Agua aprovechada</span>
+                </div>
 
-<hr />
+                <div class="tarjeta">
+                    <h3>Último registro</h3>
+                    <p class="cantidad">08/11/2026</p>
+                    <span>Fecha del último movimiento</span>
+                </div>
 
-<h2>Agregar registro</h2>
+            </section>
+            <!-- Espacio para las gráficas -->
+<section class="seccion-graficas">
 
-<form id="formRegistro">
-    <div>
-        <label for="fecha">Fecha:</label>
-        <input type="date" id="fecha" name="fecha" required />
+    <div class="grafica">
+        <h2>Consumo de agua por edificio</h2>
+        <p>Espacio para la gráfica de barras</p>
     </div>
 
-    <br />
-
-    <div>
-        <label for="edificio">Edificio:</label>
-        <select id="edificio" name="edificio" required>
-            <option value="">Selecciona un edificio</option>
-            <option value="Edificio A">Edificio A</option>
-            <option value="Edificio B">Edificio B</option>
-            <option value="Edificio C">Edificio C</option>
-            <option value="Edificio D">Edificio D</option>
-        </select>
+    <div class="grafica">
+        <h2>Distribución del agua</h2>
+        <p>Espacio para la gráfica circular</p>
     </div>
 
-    <br />
+</section>
 
-    <div>
-        <label for="movimiento">Movimiento:</label>
-        <select id="movimiento" name="movimiento" required>
-            <option value="">Selecciona un movimiento</option>
-            <option value="Recuperada">Recuperada</option>
-            <option value="Almacenada">Almacenada</option>
-            <option value="Enviada al huerto">Enviada al huerto</option>
-        </select>
-    </div>
+<!-- Espacio para el historial -->
+<section class="historial">
+    <h2>Historial de registros</h2>
+    <p>Espacio para la tabla de registros de agua</p>
+</section>
+    </main>
 
-    <br />
-
-    <div>
-        <label for="litros">Litros:</label>
-        <input type="number"
-               id="litros"
-               name="litros"
-               min="1"
-               step="1"
-               required />
-    </div>
-
-    <br />
-
-    <button type="submit">Agregar registro</button>
-
-    <p id="mensaje" role="status"></p>
-</form>
-
-<hr />
-
-<h2>Registros recientes</h2>
-
-<div>
-    <label for="buscar">Buscar:</label>
-    <input type="search"
-           id="buscar"
-           placeholder="Escribe para buscar..." />
 </div>
-
-<br />
-
-<table>
-    <thead>
-        <tr>
-            <th>Fecha</th>
-            <th>Edificio</th>
-            <th>Movimiento</th>
-            <th>Litros</th>
-        </tr>
-    </thead>
-
-    <tbody id="filas">
-        <tr>
-            <td>2026-10-08</td>
-            <td>Edificio A</td>
-            <td>Recuperada</td>
-            <td>500</td>
-        </tr>
-
-        <tr>
-            <td>2026-10-08</td>
-            <td>Edificio B</td>
-            <td>Almacenada</td>
-            <td>350</td>
-        </tr>
-
-        <tr>
-            <td>2026-10-07</td>
-            <td>Edificio A</td>
-            <td>Enviada al huerto</td>
-            <td>200</td>
-        </tr>
-
-        <tr>
-            <td>2026-10-07</td>
-            <td>Edificio C</td>
-            <td>Recuperada</td>
-            <td>750</td>
-        </tr>
-    </tbody>
-</table>
-
-<p id="sinResultados" hidden>
-    No se encontraron registros.
-</p>
-
-<script src="~/js/agua.js"></script>
