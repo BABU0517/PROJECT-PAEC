@@ -138,9 +138,42 @@ body {
     color: #333;
 }
 
-/* Adaptación a pantallas pequeñas */
+
 @media (max-width: 900px) {
     .seccion-graficas {
         grid-template-columns: 1fr;
     }
+}
+
+.grafica canvas {
+    max-height: 280px;
+}
+
+/* Tabla de registros */
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.tabla-registros {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tabla-registros th {
+    background-color: #4A90A4;
+    color: white;
+    padding: 13px;
+}
+
+.tabla-registros td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabla-registros tbody tr:hover {
+    background-color: #f1f7f8;
 }

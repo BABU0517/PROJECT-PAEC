@@ -51,7 +51,7 @@
 
                 <div class="tarjeta">
                     <h3>Último registro</h3>
-                    <p class="cantidad">08/11/2026</p>
+                    <p class="cantidad">12/11/2026</p>
                     <span>Fecha del último movimiento</span>
                 </div>
 
@@ -60,13 +60,16 @@
 <section class="seccion-graficas">
 
     <div class="grafica">
-        <h2>Consumo de agua por edificio</h2>
-        <p>Espacio para la gráfica de barras</p>
-    </div>
+        <h2>Litros recolectados y enviados al huerto</h2>
+<p>Comparación de agua por semana</p>
+        
+          <canvas id="graficaBarras"></canvas>
+</div>
 
-    <div class="grafica">
-        <h2>Distribución del agua</h2>
-        <p>Espacio para la gráfica circular</p>
+    
+     <div class="grafica">
+    <h2>Distribución del agua</h2>
+    <canvas id="graficaPastel"></canvas>
     </div>
 
 </section>
@@ -74,8 +77,123 @@
 <!-- Espacio para el historial -->
 <section class="historial">
     <h2>Historial de registros</h2>
-    <p>Espacio para la tabla de registros de agua</p>
+   
+
+    <div class="tabla-contenedor">
+        <table class="tabla-registros">
+            <thead>
+            <tr>
+    <th>Fecha</th>
+    <th>Tipo de movimiento</th>
+    <th>Litros</th>
+    <th>Edificio</th>
+    <th>Persona que registró</th>
+</tr>
+        <tbody>
+    <tr>
+        <td>12/11/2026</td>
+        <td>Envío al huerto</td>
+        <td>130 L</td>
+        <td>Edificio B</td>
+        <td>Laila</td>
+    </tr>
+    <tr>
+        <td>09/11/2026</td>
+        <td>Recolección</td>
+        <td>350 L</td>
+        <td>Edificio B</td>
+        <td>Sofia</td>
+    </tr>
+    <tr>
+        <td>05/11/2026</td>
+        <td>Envío al huerto</td>
+        <td>90 L</td>
+        <td>Edificio F</td>
+        <td>Fatima</td>
+    </tr>
+    <tr>
+        <td>02/11/2026</td>
+        <td>Recolección</td>
+        <td>250 L</td>
+        <td>Edificio F</td>
+        <td>Ana</td>
+    </tr>
+    <tr>
+        <td>29/10/2026</td>
+        <td>Recolección</td>
+        <td>350 L</td>
+        <td>Edificio C</td>
+        <td>Laura</td>
+    </tr>
+    <tr>
+        <td>27/10/2026</td>
+        <td>Envío al huerto</td>
+        <td>100 L</td>
+        <td>Edificio E</td>
+        <td>Mariely</td>
+    </tr>
+    <tr>
+        <td>22/10/2026</td>
+        <td>Recolección</td>
+        <td>200 L</td>
+        <td>Edificio B</td>
+        <td>Cesia</td>
+    </tr>
+    <tr>
+        <td>19/10/2026</td>
+        <td>Envío al huerto</td>
+        <td>120 L</td>
+        <td>Edificio B</td>
+        <td>Nahomy</td>
+    </tr>
+</tbody>
+            </tbody>
+        </table>
+    </div>
 </section>
+
     </main>
 
 </div>
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        new Chart(document.getElementById('graficaBarras'), {
+            type: 'bar',
+            data: {
+                labels: ['Semana 1 (19-23 oct)', 'Semana 2 (26-30 oct)', 'Semana 3 (2-6 nov)', 'Semana 4 (9-13 nov)'],
+                datasets: [
+                    {
+                        label: 'Agua recolectada (L)',
+                        data: [200, 350, 250, 350],
+                        backgroundColor: '#4A90A4'
+                    },
+                    {
+                        label: 'Agua enviada al huerto (L)',
+                        data: [120, 100, 90, 130],
+                        backgroundColor: '#8BC7A5'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+
+        new Chart(document.getElementById('graficaPastel'), {
+            type: 'pie',
+            data: {
+                labels: ['Agua almacenada', 'Agua enviada al huerto'],
+                datasets: [{
+                    data: [1150, 440],
+                    backgroundColor: ['#4A90A4', '#8BC7A5']
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    </script>
+}
