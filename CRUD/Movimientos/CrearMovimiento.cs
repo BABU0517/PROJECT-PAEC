@@ -2,7 +2,6 @@ namespace CRUD.Movimientos;
 
 public class CrearMovimiento
 {
-
-    public string Movimiento { get; set;}= string.Empty;
-    
+    public byte IdTipoMovimiento { get; set; }
+    public string Movimiento { get; set; } = string.Empty;
 }

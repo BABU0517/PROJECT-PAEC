@@ -1,8 +1,18 @@
 using Microsoft.Data.SqlClient;
+using CRUD.Edificios;
+using CRUD.Movimientos;
+using CRUD.RegistrosAgua;
 
 var builder = WebApplication.CreateBuilder(args);
 
 var ConexionPAEC = builder.Configuration.GetConnectionString("ConexionPAEC");
+
+builder.Services.AddScoped<SqlConnection>(servicios =>
+    new SqlConnection(ConexionPAEC));
+
+    builder.Services.AddScoped<EdificiosRepository>();
+    builder.Services.AddScoped<MovimientosRepository>();
+    builder.Services.AddScoped<RegistrosAguaRepository>();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();

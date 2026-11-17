@@ -1,6 +1,6 @@
 namespace CRUD.Edificios;
- 
- public class ActualizarEdificio
+
+public class ActualizarEdificio
 {
-    public string Edificio{get; set;}= string.Empty;
+    public string Edificio { get; set; } = string.Empty;
 }

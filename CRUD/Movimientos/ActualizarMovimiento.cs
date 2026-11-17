@@ -1,8 +1,6 @@
 namespace CRUD.Movimientos;
 
-public class ActualzarMovimiento
+public class ActualizarMovimiento
 {
-
-    public string Movimiento { get; set;}= string.Empty;
-    
+    public string Movimiento { get; set; } = string.Empty;
 }
