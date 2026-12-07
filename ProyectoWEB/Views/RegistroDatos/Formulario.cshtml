@@ -1,3 +1,6 @@
+@{
+    Layout = null;
+}
 <!DOCTYPE html>
 <html lang="es">
 
@@ -6,372 +9,533 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Agua de Lluvia</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
 
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f9fafb;
-            color: #1f2937;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #111827;
             margin: 0;
             padding: 0;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .header {
             display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        .header h1 {
-            font-size: 24px;
-            margin: 0;
-        }
-
-
-        .card {
-            background-color: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-
-        .card-title {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid #f3f4f6;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
-            font-size: 18px;
-            font-weight: bold;
-        }
-
-  
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .form-group,
-        .form-field {
+        /* ================= BARRA LATERAL NUEVA ================= */
+        .sidebar {
+            width: 280px;
+            background-color: #546e38;
+            padding: 30px 20px;
             display: flex;
             flex-direction: column;
-            margin-bottom: 10px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            color: #000000;
         }
 
-        .form-group label,
-        .form-label {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #374151;
+        .sidebar::before {
+            content: "";
+            position: absolute;
+            top: -55px;
+            left: -55px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 18px solid #ccc6be;
+            pointer-events: none;
         }
 
-        .form-group input,
-        .form-group select,
-        .form-control {
-            padding: 8px 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            font-size: 14px;
-            outline: none;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-control:focus {
-            border-color: #4b5563;
-        }
-
-        .btn {
-            background-color: #1f2937;
-            color: #ffffff;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 6px;
-            font-size: 14px;
-            cursor: pointer;
-            margin-top: 15px;
-        }
-
-        .btn:hover {
-            background-color: #374151;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 14px;
-        }
-
-        th {
-            background-color: #f3f4f6;
-            color: #374151;
+        .sidebar-avatar-wrapper {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background-color: #ccc6be;
             padding: 12px;
-            text-transform: uppercase;
-            font-size: 12px;
-            letter-spacing: 0.05em;
-        }
-
-        td {
-            padding: 12px;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        tr:hover {
-            background-color: #f9fafb;
-        }
-
-
-        .acciones {
             display: flex;
             justify-content: center;
-            gap: 6px;
+            align-items: center;
+            margin-bottom: 20px;
+            z-index: 1;
         }
 
-        .btn-accion {
-            background-color: #374151;
-            color: white;
-            border: none;
-            padding: 6px 8px;
-            border-radius: 4px;
-            cursor: pointer;
+        .sidebar-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #ffffff;
         }
 
-        .btn-accion:hover {
-            background-color: #4b5563;
+        .status-dot {
+            position: absolute;
+            bottom: 8px;
+            right: 14px;
+            width: 24px;
+            height: 24px;
+            background-color: #6bc445;
+            border-radius: 50%;
         }
 
-        .header-negro {
-            background-color: #000000; /* Fondo negro */
-            color: #ffffff; /* Texto blanco */
-            padding: 15px 30px;
+        .welcome-card {
+            background-color: #ccc6be;
+            width: 100%;
+            border-radius: 30px;
+            padding: 18px 12px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .welcome-card p {
+            margin: 0;
+            font-weight: 800;
+            font-size: 0.95rem;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .welcome-card h2 {
+            margin: 8px 0 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* ================= CONTENEDOR DERECHO ================= */
+        .page-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* Barra superior verde oliva */
+        .topbar {
+            background-color: #4b672b;
+            color: #ffffff;
+            padding: 10px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-family: Arial, sans-serif;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
         }
 
-        .header-logo {
-            font-size: 18px;
-            font-weight: bold;
-            letter-spacing: 0.5px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 16px;
         }
 
         .nav-links {
             list-style: none;
             display: flex;
-            gap: 20px;
+            gap: 24px;
             margin: 0;
             padding: 0;
+            align-items: center;
         }
 
         .nav-links a {
             color: #ffffff;
             text-decoration: none;
             font-size: 14px;
-            padding: 6px 12px;
-            border-radius: 4px;
-            transition: background-color 0.2s ease;
+            font-weight: 600;
         }
 
         .nav-links a:hover {
-            background-color: #333333;
+            text-decoration: underline;
         }
 
+        .container {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px 24px 40px;
+        }
+
+        .titulo-principal {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0 22px;
+        }
+
+        .titulo-principal h1 {
+            margin: 0;
+            font-size: 28px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+        }
+
+        /* Bloques principales */
+        .bloque {
+            background-color: #eef0f2;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .bloque-header {
+            padding: 10px 18px;
+            color: #ffffff;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-verde {
+            background-color: #7c9a57;
+        }
+
+        .header-gris {
+            background-color: #7d746d;
+        }
+
+        .bloque-cuerpo {
+            padding: 18px 22px 22px;
+        }
+
+        /* Formulario en 2 columnas */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 28px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campo label {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            padding-left: 8px;
+            color: #111827;
+        }
+
+        .campo input,
+        .campo select {
+            background-color: #d6dbe0;
+            color: #1f2937;
+            border: 1px solid #c5ccd3;
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .campo input:focus,
+        .campo select:focus {
+            background-color: #e2e6ea;
+            border-color: #6b7280;
+        }
+
+        .btn-guardar {
+            margin-top: 16px;
+            background-color: #7c756f;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-guardar:hover {
+            background-color: #665f59;
+        }
+
+        /* Filtros */
+        .filtros-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        /* Tabla de historial */
+        .tabla-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 6px;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #d6dbe0;
+            color: #111827;
+            font-weight: 700;
+            padding: 10px 12px;
+            text-align: center;
+        }
+
+        th:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        th:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        tbody tr.filaRegistro td {
+            background-color: #e4e7eb;
+            padding: 10px 12px;
+            text-align: center;
+            color: #1f2937;
+        }
+
+        tbody tr.filaRegistro td:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        tbody tr.filaRegistro td:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        tbody tr.filaRegistro:hover td {
+            background-color: #dadde2;
+        }
+
+ (max-width: 900px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+        }
+
+(max-width: 760px) {
+            .form-grid,
+            .filtros-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-    <header class="header-negro">
-        <div class="header-logo">Sistema de Agua</div>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="index.html" class="activo">Inicio</a></li>
-                <li><a href="historial.html">Historial</a></li>
-                <li><a href="reportes.html">Reportes</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <div class="container">
-
-        <div class="header">
-            <span style="font-size: 28px;"></span>
-            <h1>Registro de Agua de Lluvia</h1>
+    <!-- BARRA LATERAL -->
+    <aside class="sidebar">
+        <div class="sidebar-avatar-wrapper">
+            <img id="sidebarAvatar" class="sidebar-avatar" src="" alt="">
+            <span class="status-dot" title="En línea"></span>
         </div>
 
+        <div class="welcome-card">
+            <p>HOLA DE NUEVO</p>
+            <p id="sidebarUsername">*USUARIO*</p>
+            <h2>Mi Perfil</h2>
+        </div>
+    </aside>
 
-        <div class="card">
-            <div class="card-title">
+    <!-- CONTENIDO PRINCIPAL DE LA PÁGINA -->
+    <div class="page-wrapper">
+        <header class="topbar">
+            <div class="brand">
                 <span></span>
-                <span>Nuevo Registro</span>
+                <span>Agua de Lluvia</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="registro.html">Registro</a></li>
+                    <li><a href="perfil.html">Mi cuenta ▾</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="container">
+
+            <div class="titulo-principal">
+                <span style="font-size: 30px;"></span>
+                <h1>Registro de Agua de Lluvia</h1>
             </div>
 
-            <form id="formularioRegistro">
-                <div class="form-grid">
-
-                    <div class="form-group">
-                        <label for="tipoMovimiento">Tipo de Movimiento</label>
-                        <select id="tipoMovimiento" required>
-                            <option value="">Selecciona una opción</option>
-                            <option value="recolectada">Recolección</option>
-                            <option value="huerto">Al Huerto</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="cantidad">Litros</label>
-                        <input type="number" id="cantidad" min="1" step="1" placeholder="Ingresa la cantidad de litros" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="edificio">Edificio</label>
-                        <select id="edificio" required>
-                            <option value="">Selecciona un edificio</option>
-                            <option value="Edificio A">Edificio A</option>
-                            <option value="Edificio B">Edificio B</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="persona">Registrado por</label>
-                        <input type="text" id="persona" placeholder="Ingresa tu nombre" required>
-                    </div>
+            <!-- Nuevo Registro -->
+            <section class="bloque">
+                <div class="bloque-header header-verde">
+                    <span>✎</span>
+                    <span>Nuevo Registro</span>
                 </div>
 
-                <button type="submit" class="btn">Guardar Registro</button>
-            </form>
+                <div class="bloque-cuerpo">
+                    <form id="formularioRegistro">
+                        <div class="form-grid">
+                            <div class="campo">
+                                <label for="tipoMovimiento">Tipo de Movimiento</label>
+                                <select id="tipoMovimiento" required>
+                                    <option value="">Seleccione una opción</option>
+                                    <option value="recolectada">Recolección</option>
+                                    <option value="huerto">Al huerto</option>
+                                </select>
+                            </div>
 
-            <p id="mensajeValidacion" style="color: red; font-size: 14px; margin-top: 10px;"></p>
-        </div>
+                            <div class="campo">
+                                <label for="cantidad">Cantidad de litros</label>
+                                <input type="number" id="cantidad" min="1" step="1" placeholder="Ingrese la cantidad de litros" required>
+                            </div>
 
-        <div class="card">
-            <div class="form-field">
-                <label for="filtroFecha" class="form-label">Fecha</label>
-                <select class="form-control" id="filtroFecha">
-                    <option selected>Elige una opción</option>
-                    <option value="1">United States</option>
-                    <option value="2">Canada</option>
-                    <option value="3">United Kingdom</option>
-                </select>
-            </div>
+                            <div class="campo">
+                                <label for="edificio">Edificio</label>
+                                <select id="edificio" required>
+                                    <option value="">Seleccione un edificio</option>
+                                    <option value="Edificio A">Edificio A</option>
+                                    <option value="Edificio B">Edificio B</option>
+                                    <option value="Aulas">Aulas</option>
+                                    <option value="Huerto">Huerto</option>
+                                </select>
+                            </div>
 
-            <div class="form-field">
-                <label for="filtroMovimiento" class="form-label">Tipo de movimiento</label>
-                <select class="form-control" id="filtroMovimiento">
-                    <option selected>Elige una opción</option>
-                    <option value="1">United States</option>
-                    <option value="2">Canada</option>
-                    <option value="3">United Kingdom</option>
-                </select>
-            </div>
+                            <div class="campo">
+                                <label for="persona">Registrado por</label>
+                                <input type="text" id="persona" placeholder="Ingresa tu nombre" required>
+                            </div>
+                        </div>
 
-            <div class="form-field">
-                <label for="filtroEdificio" class="form-label">Edificio</label>
-                <select class="form-control" id="filtroEdificio">
-                    <option selected>Elige una opción</option>
-                    <option value="1">U</option>
-                    <option value="2">Canada</option>
-                    <option value="3">United Kingdom</option>
-                </select>
-            </div>
+                        <button type="submit" class="btn-guardar">Guardar Registro</button>
+                    </form>
 
-            <div class="form-field">
-                <label for="filtroPersona" class="form-label">Registrado por</label>
-                <select class="form-control" id="filtroPersona">
-                    <option selected>Elige una opción</option>
-                    <option value="1">United States</option>
-                    <option value="2">Canada</option>
-                    <option value="3">United Kingdom</option>
-                </select>
-            </div>
-        </div>
+                    <p id="mensajeValidacion" style="color: #b91c1c; font-size: 13px; margin: 8px 0 0;"></p>
+                </div>
+            </section>
 
-        <div class="card">
-            <div class="card-title">
-                <span></span>
-                <span>Historial de Registros</span>
-            </div>
+            <!-- Historial de Registros -->
+            <section class="bloque">
+                <div class="bloque-header header-gris">
+                    <span>🕒</span>
+                    <span>Historial de Registros</span>
+                </div>
 
-            <div style="overflow-x: auto;">
-                <table border="1">
-                    <thead>
-                        <tr>
-                            <th>Persona</th>
-                            <th>Cantidad (L)</th>
-                            <th>Fecha</th>
-                            <th>Tipo de movimiento</th>
-                            <th>Edificio</th>
-                            <th>Registrado Por</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-29">
-                            <td>Sofía Martínez</td>
-                            <td>320</td>
-                            <td>29/09/2026</td>
-                            <td>Recolectada</td>
-                            <td>Aulas</td>
-                            <td>María López</td>
-                        </tr>
-                        <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-28">
-                            <td>Luis Hernández</td>
-                            <td>540</td>
-                            <td>28/09/2026</td>
-                            <td>Enviar al huerto</td>
-                            <td>Huerto</td>
-                            <td>Ana Pérez</td>
-                        </tr>
-                        <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-27" data-registrado="Ana Pérez">
-                            <td>Ana Torres</td>
-                            <td>180</td>
-                            <td>27/09/2026</td>
-                            <td>Enviar al huerto</td>
-                            <td>Huerto</td>
-                            <td>Ana Pérez</td>
-                        </tr>
-                        <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-29">
-                            <td>Carlos Ruiz</td>
-                            <td>320</td>
-                            <td>29/09/2026</td>
-                            <td>Recolectada</td>
-                            <td>Aulas</td>
-                            <td>Carlos Ruiz</td>
-                        </tr>
-                        <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-24">
-                            <td>María Lopez</td>
-                            <td>600</td>
-                            <td>24/09/2026</td>
-                            <td>Enviar al huerto</td>
-                            <td>Huerto</td>
-                            <td>María López</td>
-                        </tr>
-                        <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-23">
-                            <td>Jorge Ramírez</td>
-                            <td>150</td>
-                            <td>23/09/2026</td>
-                            <td>Recolectada</td>
-                            <td>Aulas</td>
-                            <td>Carlos Ruiz</td>
-                        </tr>
-                    </tbody>
-                    <tbody>
-                </table>
-            </div>
-        </div>
+                <div class="bloque-cuerpo">
+                    <div class="filtros-grid">
+                        <div class="campo">
+                            <label for="filtroFecha">Fecha</label>
+                            <select id="filtroFecha">
+                                <option value="">Todas</option>
+                                <option value="2026-09-29">29/09/2026</option>
+                                <option value="2026-09-28">28/09/2026</option>
+                                <option value="2026-09-27">27/09/2026</option>
+                                <option value="2026-09-24">24/09/2026</option>
+                                <option value="2026-09-23">23/09/2026</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="filtroMovimiento">Tipo de movimiento</label>
+                            <select id="filtroMovimiento">
+                                <option value="">Todos</option>
+                                <option value="recolectada">Recolección</option>
+                                <option value="huerto">Al huerto</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="filtroEdificio">Edificio</label>
+                            <select id="filtroEdificio">
+                                <option value="">Todos</option>
+                                <option value="Aulas">Aulas</option>
+                                <option value="Huerto">Huerto</option>
+                                <option value="Edificio A">Edificio A</option>
+                                <option value="Edificio B">Edificio B</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="filtroPersona">Registrado por</label>
+                            <select id="filtroPersona">
+                                <option value="">Todos</option>
+                                <option value="María López">María López</option>
+                                <option value="Ana Pérez">Ana Pérez</option>
+                                <option value="Carlos Ruiz">Carlos Ruiz</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="tabla-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Tipo de Movimiento</th>
+                                    <th>Litros</th>
+                                    <th>Edificio</th>
+                                    <th>Registrado por</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-29" data-registrado="María López">
+                                    <td>29/09/2026</td>
+                                    <td>Recolección</td>
+                                    <td>320 L</td>
+                                    <td>Aulas</td>
+                                    <td>María López</td>
+                                </tr>
+                                <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-28" data-registrado="Ana Pérez">
+                                    <td>28/09/2026</td>
+                                    <td>Al huerto</td>
+                                    <td>540 L</td>
+                                    <td>Huerto</td>
+                                    <td>Ana Pérez</td>
+                                </tr>
+                                <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-27" data-registrado="Ana Pérez">
+                                    <td>27/09/2026</td>
+                                    <td>Al huerto</td>
+                                    <td>180 L</td>
+                                    <td>Huerto</td>
+                                    <td>Ana Pérez</td>
+                                </tr>
+                                <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-29" data-registrado="Carlos Ruiz">
+                                    <td>29/09/2026</td>
+                                    <td>Recolección</td>
+                                    <td>320 L</td>
+                                    <td>Aulas</td>
+                                    <td>Carlos Ruiz</td>
+                                </tr>
+                                <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-24" data-registrado="María López">
+                                    <td>24/09/2026</td>
+                                    <td>Al huerto</td>
+                                    <td>600 L</td>
+                                    <td>Huerto</td>
+                                    <td>María López</td>
+                                </tr>
+                                <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-23" data-registrado="Carlos Ruiz">
+                                    <td>23/09/2026</td>
+                                    <td>Recolección</td>
+                                    <td>150 L</td>
+                                    <td>Aulas</td>
+                                    <td>Carlos Ruiz</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
     </div>
 
 </body>

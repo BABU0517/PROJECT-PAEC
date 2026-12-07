@@ -1,3 +1,6 @@
+@{
+    Layout = null;
+}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,116 +8,289 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accede a tu cuenta</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
 
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f3f4f6;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-
-       
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #ffffff;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            padding: 30px;
-            width: 320px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-left: 220px; /* Puedes aumentar o disminuir este valor según qué tan a la derecha la quieras */
+            color: #111111;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            position: relative;
+            overflow-x: hidden;
         }
 
-        h3 {
+        /* Barra lateral izquierda */
+        .sidebar {
+            width: 240px;
+            background-color: #546e38;
+            padding: 32px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .sidebar::before {
+            content: "";
+            position: absolute;
+            top: -55px;
+            left: -55px;
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            border: 18px solid #ccc6be;
+            pointer-events: none;
+        }
+
+        .badge-ring {
+            width: 165px;
+            height: 165px;
+            border-radius: 50%;
+            border: 8px solid #3f5d66;
+            background-color: #f4f7f5;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .badge-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-title {
+            margin-top: 16px;
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
             text-align: center;
-            margin-top: 0;
-            margin-bottom: 20px;
-            color: #1f2937;
+            color: #0b0b0b;
+            z-index: 1;
         }
 
-        .form-group {
-            margin-bottom: 15px;
+        .brand-slogan {
+            margin-top: 4px;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-style: italic;
+            font-size: 13px;
+            color: #111111;
+            text-align: center;
+            z-index: 1;
         }
 
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 5px;
-            color: #374151;
+        /* Decoraciones en el área principal */
+        .deco-circles-top {
+            position: absolute;
+            top: -95px;
+            right: -65px;
+            pointer-events: none;
         }
 
-        input[type="text"],
-        input[type="password"] {
+        .deco-ring-bottom {
+            position: absolute;
+            bottom: -95px;
+            right: -55px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 22px solid #d6d2cc;
+            pointer-events: none;
+        }
+
+        /* Contenedor principal */
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 28px 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-area h1 {
+            margin: 0 0 6px;
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #0b0b0b;
+            text-align: center;
+        }
+
+        .main-area h3 {
+            margin: 0 0 28px;
+            font-size: 18px;
+            font-weight: 400;
+            color: #222222;
+            text-align: center;
+        }
+
+        /* Tarjetas de roles */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
             width: 100%;
-            padding: 10px;
-            border: 1px solid #d1d5db;
-            border-radius: 4px;
-            box-sizing: border-box;
+            max-width: 780px;
+        }
+
+        .role-card {
+            background-color: #c2d9a8;
+            border-radius: 28px;
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            min-height: 270px;
+        }
+
+        .role-icon {
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .role-title {
             font-size: 14px;
-            outline: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #0b0b0b;
+            margin: 0 0 10px;
+            line-height: 1.25;
         }
 
-        input[type="text"]:focus,
-        input[type="password"]:focus {
-            border-color: #4b5563;
+        .role-desc {
+            font-size: 14px;
+            line-height: 1.35;
+            color: #111111;
+            margin: 0 0 18px;
+            max-width: 150px;
         }
 
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: #1f2937;
-            color: white;
+        .btn-continuar {
+            background-color: #637a47;
+            color: #0b0b0b;
             border: none;
-            border-radius: 4px;
+            border-radius: 999px;
+            padding: 8px 18px;
             font-size: 14px;
+            font-weight: 700;
             cursor: pointer;
-            font-weight: bold;
-            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        button:hover {
-            background-color: #374151;
+        .btn-continuar:hover {
+            background-color: #536839;
         }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <h3>Accede a tu cuenta</h3>
-        <form id="registroForm">
-            <div class="form-group">
-                <label>Usuario</label>
-                <input type="text" id="txtUsuario" placeholder="Ingresa tu usuario">
+    <aside class="sidebar">
+        <div class="badge-ring">
+            <img src="" alt="">
+        </div>
+        <div class="brand-title">VAQUITA MARINA</div>
+        <div class="brand-slogan">Cada gota cuenta</div>
+    </aside>
+
+    <main class="main-area">
+        <svg class="deco-circles-top" width="240" height="240" viewBox="0 0 240 240" fill="none">
+            <circle cx="120" cy="120" r="25" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="40" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="55" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="70" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="85" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="100" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="115" stroke="#333333" stroke-width="1" />
+        </svg>
+
+        <div class="deco-ring-bottom"></div>
+
+        <h1>Selecciona tu acceso</h1>
+        <h3>¿Cómo deseas ingresar?</h3>
+
+        <section class="roles-grid">
+            <!-- Administrador -->
+            <div class="role-card">
+                <div>
+                    <div class="role-icon">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="#000000">
+                            <circle cx="12" cy="4.5" r="2" />
+                            <path d="M9 9.5c0-1.1 1.3-1.8 3-1.8s3 .7 3 1.8v1H9v-1z" />
+                            <circle cx="6" cy="15" r="2" />
+                            <path d="M3 20c0-1.1 1.3-1.8 3-1.8s3 .7 3 1.8v1H3v-1z" />
+                            <circle cx="18" cy="15" r="2" />
+                            <path d="M15 20c0-1.1 1.3-1.8 3-1.8s3 .7 3 1.8v1h-6v-1z" />
+                            <path d="M8.5 11.5L6.8 12.8M15.5 11.5l1.7 1.3M9.5 19.5h5" stroke="#000000" stroke-width="1.3" stroke-dasharray="1.5 1.5" fill="none" />
+                        </svg>
+                    </div>
+                    <h4 class="role-title">ADMINISTRADOR</h4>
+                    <p class="role-desc">Gestiona Usuarios reportes y toda la plataforma</p>
+                </div>
+                <button type="button" class="btn-continuar" onclick="seleccionarRol('Administrador')">
+                    <span>Continuar</span>
+                    <span>→</span>
+                </button>
             </div>
-            
-            <div class="form-group">
-                <label>Contraseña:</label>
-                <input type="password" id="txtPassword" placeholder="Ingresa tu contraseña">
+
+            <!-- Personal de mantenimiento -->
+            <div class="role-card">
+                <div>
+                    <div class="role-icon">
+                        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                        </svg>
+                    </div>
+                    <h4 class="role-title">PERSONAL DE MANTENIMIENTO</h4>
+                    <p class="role-desc">Registra datos de agua y consulta reportes</p>
+                </div>
+                <button type="button" class="btn-continuar" onclick="seleccionarRol('Personal de mantenimiento')">
+                    <span>Continuar</span>
+                    <span>→</span>
+                </button>
             </div>
-            
-            <button type="button" id="btnIngresar">Ingresar</button>
-        </form>
-    </div>
+
+            <!-- Usuario -->
+            <div class="role-card">
+                <div>
+                    <div class="role-icon">
+                        <svg width="38" height="38" viewBox="0 0 24 24" fill="#000000">
+                            <circle cx="12" cy="7.5" r="4" />
+                            <path d="M4.5 20.5c0-3.8 3.4-6.5 7.5-6.5s7.5 2.7 7.5 6.5v.5h-15v-.5z" />
+                        </svg>
+                    </div>
+                    <h4 class="role-title">Usuario</h4>
+                    <p class="role-desc">Consulta tu informacion y progreso</p>
+                </div>
+                <button type="button" class="btn-continuar" onclick="seleccionarRol('Usuario')">
+                    <span>Continuar</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </section>
+    </main>
 
     <script>
-        document.getElementById('btnIngresar').addEventListener('click', function () {
-            const usuario = document.getElementById('txtUsuario').value.trim();
-            const password = document.getElementById('txtPassword').value.trim();
-
-            if (usuario === "") {
-                alert("El campo Usuario no puede estar en blanco.");
-                return;
-            }
-
-            if (password === "") {
-                alert("El campo Contraseña no puede estar en blanco.");
-                return;
-            }
-
-            alert("Validación correcta. ¡Listo para ingresar!");
-        });
+        function seleccionarRol(rol) {
+            alert("Acceso seleccionado: " + rol);
+        }
     </script>
 </body>
 </html>

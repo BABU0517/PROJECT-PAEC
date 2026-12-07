@@ -8,4 +8,20 @@ public class AccesosController : Controller
     {
         return View();
     }
+    public IActionResult Perfil()
+    {
+        return View();
+    }
+     public IActionResult PerfilAdmin()
+    {
+        return View();
+    }
+     public IActionResult PerfilMantenimiento()
+    {
+        return View();
+    }
+     public IActionResult PerfilUsuario()
+    {
+        return View();
+    }
 }

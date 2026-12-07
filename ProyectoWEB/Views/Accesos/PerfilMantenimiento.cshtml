@@ -1,0 +1,267 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso de mantenimiento</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            width: 240px;
+            background-color: #546e38;
+            padding: 32px 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .sidebar::before {
+            content: "";
+            position: absolute;
+            top: -55px;
+            left: -55px;
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            border: 18px solid #ccc6be;
+            pointer-events: none;
+        }
+
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+        }
+
+        .badge-ring {
+            width: 165px;
+            height: 165px;
+            border-radius: 50%;
+            border: 8px solid #3f5d66;
+            background-color: #f4f7f5;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .badge-ring img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sidebar-label {
+            margin-top: 14px;
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #0b0b0b;
+        }
+
+        .plant-graphic {
+            z-index: 1;
+            margin-bottom: -32px;
+        }
+
+        .deco-circles-top {
+            position: absolute;
+            top: -95px;
+            right: -65px;
+            pointer-events: none;
+        }
+
+        .deco-ring-bottom {
+            position: absolute;
+            bottom: -95px;
+            right: -55px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 22px solid #d6d2cc;
+            pointer-events: none;
+        }
+
+        .main-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-box {
+            width: 100%;
+            max-width: 540px;
+        }
+
+        .form-box h1 {
+            margin: 0 0 24px;
+            font-size: 32px;
+            font-weight: 800;
+            color: #111111;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 7px;
+            color: #111111;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: #ffffff;
+            color: #111111;
+            border: 1px solid #9ca3af;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #546e38;
+        }
+
+        .btn-iniciar {
+            width: 100%;
+            padding: 12px 18px;
+            background-color: #546e38;
+            color: #111111;
+            border: none;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-iniciar:hover {
+            background-color: #465d2e;
+        }
+
+        .nota-seguridad {
+            margin-top: 8px;
+            font-size: 11px;
+            text-align: center;
+            color: #374151;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <div class="badge-ring">
+                <img src="" alt="">
+            </div>
+            <div class="sidebar-label">ACCEDE</div>
+        </div>
+
+        <svg class="plant-graphic" width="110" height="115" viewBox="0 0 110 115" fill="none">
+            <path d="M55 96V28" stroke="#465d2e" stroke-width="4" stroke-linecap="round" />
+            <path d="M55 76C38 76 28 65 29 55C41 55 52 63 55 76Z" fill="#6d8f48" />
+            <path d="M55 72C72 72 82 61 81 51C69 51 58 59 55 72Z" fill="#5b7a3a" />
+            <path d="M55 48C40 48 31 38 32 29C43 29 52 36 55 48Z" fill="#7fa357" />
+            <path d="M55 44C70 44 79 34 78 25C67 25 58 32 55 44Z" fill="#6d8f48" />
+            <path d="M55 28C49 18 51 8 55 5C59 8 61 18 55 28Z" fill="#7fa357" />
+            <path d="M22 112C25 98 38 92 55 92C72 92 85 98 88 112H22Z" fill="#6b3e26" />
+        </svg>
+    </aside>
+
+    <main class="main-area">
+        <svg class="deco-circles-top" width="240" height="240" viewBox="0 0 240 240" fill="none">
+            <circle cx="120" cy="120" r="25" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="40" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="55" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="70" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="85" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="100" stroke="#333333" stroke-width="1" />
+            <circle cx="120" cy="120" r="115" stroke="#333333" stroke-width="1" />
+        </svg>
+
+        <div class="deco-ring-bottom"></div>
+
+        <div class="form-box">
+            <h1>Acceso de mantenimiento</h1>
+
+            <form id="formMantenimiento">
+                <div class="form-group">
+                    <label for="txtNumeroEmpleado">Numero de Empleado</label>
+                    <input type="text" id="txtNumeroEmpleado" placeholder="">
+                </div>
+
+                <div class="form-group">
+                    <label for="txtClaveAcceso">Clave de acceso</label>
+                    <input type="text" id="txtClaveAcceso" placeholder="">
+                </div>
+
+                <div class="form-group">
+                    <label for="txtPasswordMant">Contraseña</label>
+                    <input type="password" id="txtPasswordMant" placeholder="">
+                </div>
+
+                <button type="button" id="btnIniciarMant" class="btn-iniciar">Iniciar</button>
+                <p class="nota-seguridad">El nombre de tu perfil no se compartirá. Nunca envíes contraseñas.</p>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('btnIniciarMant').addEventListener('click', function () {
+            const empleado = document.getElementById('txtNumeroEmpleado').value.trim();
+            const clave = document.getElementById('txtClaveAcceso').value.trim();
+            const password = document.getElementById('txtPasswordMant').value.trim();
+
+            if (empleado === "") {
+                alert("El campo Numero de Empleado no puede estar en blanco.");
+                return;
+            }
+
+            if (clave === "") {
+                alert("El campo Clave de acceso no puede estar en blanco.");
+                return;
+            }
+
+            if (password === "") {
+                alert("El campo Contraseña no puede estar en blanco.");
+                return;
+            }
+
+            alert("Datos de mantenimiento validados.");
+        });
+    </script>
+</body>
+</html>
