@@ -1,146 +1,235 @@
-/* Diseño general */
+
+/* DISEÑO GENERAL */
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background-color: #f1f3f6;
+    background-color: #f5f4f1;
+    color: #292929;
 }
 
-/* Contenedor principal */
 .dashboard {
-    display: flex;
     min-height: 100vh;
-}
-
-/* Menú lateral */
-.menu-lateral {
-    width: 210px;
-    background-color: #292d32;
-    color: white;
-    padding: 25px 15px;
+    padding: 25px;
     box-sizing: border-box;
 }
 
-.menu-lateral h2 {
-    text-align: center;
-    font-size: 20px;
-    margin-bottom: 40px;
-}
-
-.menu-lateral nav {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.menu-lateral a {
-    color: white;
-    text-decoration: none;
-    padding: 12px;
-    border-radius: 6px;
-}
-
-.menu-lateral a:hover {
-    background-color: #454b52;
-}
-
-/* Contenido */
-.contenido {
-    flex: 1;
-    padding: 30px;
-}
-
-/* Encabezado */
+/* ENCABEZADO */
 .encabezado {
-    margin-bottom: 30px;
-}
-
-/* Tarjetas */
-.tarjetas {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    justify-content: center;
+    align-items: center;
     gap: 18px;
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-.tarjeta {
-    background-color: white;
-    padding: 22px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+.encabezado h1 {
+    color: #52723e;
+    font-size: 38px;
+    margin: 0;
 }
 
-.tarjeta h3 {
-    font-size: 15px;
-    color: #555;
-}
-
-.cantidad {
-    font-size: 27px;
+.encabezado p {
+    color: #31577a;
     font-weight: bold;
-    color: #252a30;
+    margin: 6px 0;
 }
 
-.tarjeta span {
-    font-size: 12px;
-    color: #777;
+/* PESTAÑAS */
+.pestanas {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
 }
 
-/* Adaptación a pantallas pequeñas */
-@media (max-width: 900px) {
-    .tarjetas {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .dashboard {
-        flex-direction: column;
-    }
-
-    .menu-lateral {
-        width: 100%;
-    }
-
-    .tarjetas {
-        grid-template-columns: 1fr;
-    }
-}
-/* Espacios para las gráficas */
-.seccion-graficas {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 18px;
-    margin-top: 25px;
-}
-
-.grafica {
-    background-color: white;
-    padding: 22px;
+.pestana {
+    background-color: #52723e;
+    color: white;
+    padding: 12px 25px;
     border-radius: 10px;
-    min-height: 250px;
+    font-weight: bold;
+    text-align: center;
 }
 
-.grafica h2 {
-    font-size: 18px;
-    color: #333;
+.pestana.inactiva {
+    background-color: #99918a;
 }
 
-/* Historial */
+/* SECCIÓN PRINCIPAL */
+.contenido {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* TABLA BIMESTRAL */
 .historial {
     background-color: white;
-    padding: 22px;
-    border-radius: 10px;
-    margin-top: 25px;
-    min-height: 200px;
+    border-radius: 15px;
+    overflow-x: auto;
+    margin-bottom: 25px;
 }
 
 .historial h2 {
-    font-size: 18px;
-    color: #333;
+    background-color: #203d19;
+    color: white;
+    padding: 15px;
+    margin: 0;
 }
 
-/* Adaptación a pantallas pequeñas */
-@media (max-width: 900px) {
-    .seccion-graficas {
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th {
+    background-color: #78905b;
+    color: white;
+    padding: 13px 8px;
+}
+
+td {
+    padding: 13px 8px;
+    border: 1px solid #d6d6d6;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #91a968;
+}
+
+.total {
+    font-weight: bold;
+    color: #31577a;
+}
+
+/* INDICADORES */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.tarjeta {
+    padding: 25px 15px;
+    border-radius: 12px;
+    text-align: center;
+    background-color: #d6d2ca;
+}
+
+.tarjeta:nth-child(2) {
+    background-color: #c2dba9;
+}
+
+.tarjeta:nth-child(3) {
+    background-color: #55783e;
+    color: white;
+}
+
+.cantidad {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.tarjeta span {
+    font-size: 14px;
+}
+
+/* GRÁFICA */
+.grafica {
+    background-color: #203d59;
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.grafica h2 {
+    color: white;
+    margin-top: 0;
+}
+
+.grafica-contenido {
+    background-color: #c2dba9;
+    border-radius: 15px;
+    padding: 25px 20px 55px 75px;
+    min-height: 260px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 75px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* NÚMEROS DEL EJE VERTICAL */
+.eje-y {
+    position: absolute;
+    left: 38px;
+    top: 20px;
+    bottom: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+/* PALABRA LITROS */
+.titulo-eje {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-weight: bold;
+}
+
+/* BARRAS */
+.barra {
+    width: 120px;
+    background-color: #31577a;
+    border-radius: 15px 15px 0 0;
+    position: relative;
+    text-align: center;
+    color: white;
+}
+
+.barra.noviembre {
+    background-color: #78b6df;
+}
+
+.barra span {
+    position: absolute;
+    bottom: -38px;
+    left: -25px;
+    right: -25px;
+    color: #222;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ADAPTACIÓN A PANTALLAS */
+@media (max-width: 700px) {
+    .tarjetas {
         grid-template-columns: 1fr;
+    }
+
+    .encabezado h1 {
+        font-size: 27px;
+    }
+
+    .pestanas {
+        flex-direction: column;
+    }
+
+    .grafica-contenido {
+        gap: 30px;
+        padding-left: 75px;
+    }
+
+    .barra {
+        width: 85px;
     }
 }

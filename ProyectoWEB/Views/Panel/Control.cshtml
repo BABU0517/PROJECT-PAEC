@@ -1,81 +1,134 @@
+
 @{
-    ViewData["Title"] = "Panel de control de agua";
+    ViewData["Title"] = "Dashboard 360 - Capacidad de Captación";
 }
 
 <link rel="stylesheet" href="~/css/agua.css" />
 
 <div class="dashboard">
 
-    <!-- Menú lateral -->
-    <aside class="menu-lateral">
-        <h2>Dashboard</h2>
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div>
+            <h1>DASHBOARD 360</h1>
+            <p>Vaquita Marina: Cada gota cuenta</p>
+        </div>
+    </header>
 
-        <nav>
-            <a href="#">Inicio</a>
-            <a href="#">Registros</a>
-            <a href="#">Estadísticas</a>
-            <a href="#">Configuración</a>
-            <a href="#">Cerrar sesión</a>
+    <!-- PESTAÑAS -->
+    <nav class="pestanas">
+        <div class="pestana">
+             Capacidad de Captación
+        </div>
 
-        </nav>
-    </aside>
+        <div class="pestana inactiva">
+            Sistema de Almacenamiento
+        </div>
+    </nav>
 
-    <!-- Contenido principal -->
     <main class="contenido">
 
-        <header class="encabezado">
-            <h1>Panel de control de agua</h1>
-            <p>Estadísticas de consumo y aprovechamiento de agua</p>
-        </header>
+        <!-- REGISTRO BIMESTRAL -->
+        <section class="historial">
 
-    <!-- Tarjetas informativas -->
-            <section class="tarjetas">
+            <h2> Registro Bimestral</h2>
 
-                <div class="tarjeta">
-                    <h3>Agua recolectada</h3>
-                    <p class="cantidad">1,250 L</p>
-                    <span>Total de agua recolectada</span>
-                </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mes</th>
+                        <th>Día</th>
+                        <th>Promedio diario</th>
+                        <th>Total mensual</th>
+                        <th>Promedio semanal</th>
+                    </tr>
+                </thead>
 
-                <div class="tarjeta">
-                    <h3>Agua almacenada</h3>
-                    <p class="cantidad">850 L</p>
-                    <span>Agua disponible</span>
-                </div>
+                <tbody>
+                    <tr>
+                        <td>Octubre 2026</td>
+                        <td>22 días</td>
+                        <td>2,780 L / día</td>
+                        <td>61,160 litros</td>
+                        <td>13,900 litros</td>
+                    </tr>
 
-                <div class="tarjeta">
-                    <h3>Agua enviada al huerto</h3>
-                    <p class="cantidad">400 L</p>
-                    <span>Agua aprovechada</span>
-                </div>
+                    <tr>
+                        <td>Noviembre 2026</td>
+                        <td>19 días</td>
+                        <td>2,310 L / día</td>
+                        <td>43,890 litros</td>
+                        <td>11,570 litros</td>
+                    </tr>
 
-                <div class="tarjeta">
-                    <h3>Último registro</h3>
-                    <p class="cantidad">08/11/2026</p>
-                    <span>Fecha del último movimiento</span>
-                </div>
+                    <tr class="total">
+                        <td>Total bimestre</td>
+                        <td>41 días</td>
+                        <td>2,561 L / día</td>
+                        <td>105,050 litros</td>
+                        <td>12,735 litros</td>
+                    </tr>
+                </tbody>
+            </table>
 
-            </section>
-            <!-- Espacio para las gráficas -->
-<section class="seccion-graficas">
+        </section>
 
-    <div class="grafica">
-        <h2>Consumo de agua por edificio</h2>
-        <p>Espacio para la gráfica de barras</p>
-    </div>
+        <!-- INDICADORES -->
+        <section class="tarjetas">
 
-    <div class="grafica">
-        <h2>Distribución del agua</h2>
-        <p>Espacio para la gráfica circular</p>
+            <div class="tarjeta">
+                <p>💧</p>
+                <p class="cantidad">105,050</p>
+                <span>Litros recolectados en el bimestre</span>
+            </div>
+
+            <div class="tarjeta">
+                <p>📅</p>
+                <p class="cantidad">2,561 L</p>
+                <span>Promedio diario</span>
+            </div>
+
+            <div class="tarjeta">
+                <p>📈</p>
+                <p class="cantidad">12,735 L</p>
+                <span>Promedio semanal</span>
+            </div>
+
+        </section>
+
+      
+<!-- GRÁFICA COMPARATIVA -->
+<section class="grafica">
+
+    <h2> Comparativo mensual</h2>
+
+    <div class="grafica-contenido">
+
+        <!-- EJE VERTICAL -->
+        <div class="titulo-eje">Litros</div>
+
+        <div class="eje-y">
+            <span>60,000</span>
+            <span>50,000</span>
+            <span>40,000</span>
+            <span>30,000</span>
+            <span>20,000</span>
+            <span>10,000</span>
+            <span>0</span>
+        </div>
+
+        <!-- OCTUBRE -->
+        <div class="barra" style="height: 180px;">
+            61,160 litros
+            <span>Octubre 2026</span>
+        </div>
+
+        <!-- NOVIEMBRE -->
+        <div class="barra noviembre" style="height: 129px;">
+            43,890 litros
+            <span>Noviembre 2026</span>
+        </div>
+
     </div>
 
 </section>
-
-<!-- Espacio para el historial -->
-<section class="historial">
-    <h2>Historial de registros</h2>
-    <p>Espacio para la tabla de registros de agua</p>
-</section>
-    </main>
-
-</div>
