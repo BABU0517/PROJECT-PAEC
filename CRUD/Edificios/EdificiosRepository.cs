@@ -1,86 +1,45 @@
-using Microsoft.Extensions.Configuration;
+using CRUD;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System.Data;
+
 namespace CRUD.Edificios;
 
-public class EdificiosRepository
+public class EdificiosRepository : repository
 {
-    private readonly IConfiguration configuration;
-    public EdificiosRepository(IConfiguration configuration)
+    public EdificiosRepository(IConfiguration configuration) : base(configuration) { }
+
+    public void Create(CrearEdificio registro)
     {
-        this.configuration = configuration;
+        EjecutarConsulta("CrearEdificios",
+            new SqlParameter("@IdEdificio", SqlDbType.Char, 2) { Value = registro.IdEdificio },
+            new SqlParameter("@Edificio", SqlDbType.VarChar, 20) { Value = registro.Edificio });
     }
 
-    public int Create(CrearEdificio registro)
-{
-    string cadena = configuration.GetConnectionString("ConexionPAEC")
-    ?? throw new InvalidOperationException("No se encontró la cadena de conexión ConexionPAEC");
-    using (SqlConnection conexion = new SqlConnection(cadena))
+    public MostrarEdificio? Read(string clave)
     {
-        using (SqlCommand comando = new SqlCommand("CrearEdificios", conexion))
+        DataTable tabla = ObtenerRegistros("MostrarEdificios",
+            new SqlParameter("@IdEdificio", SqlDbType.Char, 2) { Value = clave });
+
+        if (tabla.Rows.Count == 0) return null;
+        DataRow fila = tabla.Rows[0];
+        return new MostrarEdificio
         {
-            comando.CommandType = CommandType.StoredProcedure;
-
-            comando.Parameters.Add("@IdEdificio", SqlDbType.Char, 2).Value = registro.IdEdificio;
-            comando.Parameters.Add("@Edificio", SqlDbType.VarChar, 20).Value = registro.Edificio;
-
-            conexion.Open();
-
-            return comando.ExecuteNonQuery();
-        }
+            IdEdificio = Convert.ToString(fila["IdEdificio"])?.Trim() ?? string.Empty,
+            Edificio = Convert.ToString(fila["Edificio"]) ?? string.Empty
+        };
     }
-}
-
-   public MostrarEdificio? Read(string clave)
-{
-    string cadena = configuration.GetConnectionString("ConexionPAEC")
-        ?? throw new InvalidOperationException("No se encontró la cadena de conexión ConexionPAEC");
-
-    using (SqlConnection conexion = new SqlConnection(cadena))
-    {
-        using (SqlCommand comando = new SqlCommand("MostrarEdificios", conexion))
-        {
-            comando.CommandType = CommandType.StoredProcedure;
-
-            comando.Parameters.Add("@IdEdificio", SqlDbType.Char, 2).Value = clave;
-
-            conexion.Open();
-
-            using (SqlDataReader lector = comando.ExecuteReader())
-            {
-                if (lector.Read())
-                {
-                    return new MostrarEdificio
-                    {
-                        IdEdificio = lector["IdEdificio"].ToString()!,
-                        Edificio = lector["Edificio"].ToString()!
-                    };
-                }
-            }
-        }
-    }
-
-    return null;
-}
 
     public void Update(string clave, ActualizarEdificio registro)
-{
-    string cadena = configuration.GetConnectionString("ConexionPAEC")
-        ?? throw new InvalidOperationException("No se encontró la cadena de conexión ConexionPAEC");
-
-    using (SqlConnection conexion = new SqlConnection(cadena))
     {
-        using (SqlCommand comando = new SqlCommand("ActualizarEdificios", conexion))
-        {
-            comando.CommandType = CommandType.StoredProcedure;
-
-            comando.Parameters.Add("@IdEdificio", SqlDbType.Char, 2).Value = clave;
-            comando.Parameters.Add("@Edificio", SqlDbType.VarChar, 20).Value = registro.Edificio;
-
-            conexion.Open();
-
-            comando.ExecuteNonQuery();
-        }
+        EjecutarConsulta("ActualizarEdificios",
+            new SqlParameter("@IdEdificio", SqlDbType.Char, 2) { Value = clave },
+            new SqlParameter("@Edificio", SqlDbType.VarChar, 20) { Value = registro.Edificio });
     }
-}
+
+    public void Delete(string clave)
+    {
+        EjecutarConsulta("EliminarEdificio",
+            new SqlParameter("@IdEdificio", SqlDbType.Char, 2) { Value = clave });
+    }
 }

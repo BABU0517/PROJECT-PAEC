@@ -1,89 +1,45 @@
-using Microsoft.Extensions.Configuration;
+using CRUD;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System.Data;
 
 namespace CRUD.Movimientos;
 
-public class MovimientosRepository
+public class MovimientosRepository : repository
 {
-    private readonly IConfiguration configuration;
+    public MovimientosRepository(IConfiguration configuration) : base(configuration) { }
 
-    public MovimientosRepository(IConfiguration configuration)
+    public void Create(CrearMovimiento registro)
     {
-        this.configuration = configuration;
-    }
-
-    public int Create(CrearMovimiento registro)
-    {
-        string cadena = configuration.GetConnectionString("ConexionPAEC")
-            ?? throw new InvalidOperationException("No se encontró la cadena de conexión ConexionPAEC");
-
-        using (SqlConnection conexion = new SqlConnection(cadena))
-        {
-            using (SqlCommand comando = new SqlCommand("CrearMovimientos", conexion))
-            {
-                comando.CommandType = CommandType.StoredProcedure;
-
-                comando.Parameters.Add("@IdTipoMovimiento", SqlDbType.TinyInt).Value = registro.IdTipoMovimiento;
-                comando.Parameters.Add("@Movimiento", SqlDbType.VarChar, 50).Value = registro.Movimiento;
-
-                conexion.Open();
-
-                return comando.ExecuteNonQuery();
-            }
-        }
+        EjecutarConsulta("CrearMovimientos",
+            new SqlParameter("@IdTipoMovimiento", SqlDbType.TinyInt) { Value = registro.IdTipoMovimiento },
+            new SqlParameter("@Movimiento", SqlDbType.VarChar, 50) { Value = registro.Movimiento });
     }
 
     public MostrarMovimiento? Read(byte clave)
     {
-        string cadena = configuration.GetConnectionString("ConexionPAEC")
-            ?? throw new InvalidOperationException("No se encontró la cadena de conexión ConexionPAEC");
+        DataTable tabla = ObtenerRegistros("MostrarMovimientos",
+            new SqlParameter("@IdTipoMovimiento", SqlDbType.TinyInt) { Value = clave });
 
-        using (SqlConnection conexion = new SqlConnection(cadena))
+        if (tabla.Rows.Count == 0) return null;
+        DataRow fila = tabla.Rows[0];
+        return new MostrarMovimiento
         {
-            using (SqlCommand comando = new SqlCommand("MostrarMovimientos", conexion))
-            {
-                comando.CommandType = CommandType.StoredProcedure;
-
-                comando.Parameters.Add("@IdTipoMovimiento", SqlDbType.TinyInt).Value = clave;
-
-                conexion.Open();
-
-                using (SqlDataReader lector = comando.ExecuteReader())
-                {
-                    if (lector.Read())
-                    {
-                        return new MostrarMovimiento
-                        {
-                            IdTipoMovimiento = Convert.ToByte(lector["IdTipoMovimiento"]),
-                            Movimiento = lector["Movimiento"].ToString()!
-                        };
-                    }
-                }
-            }
-        }
-
-        return null;
+            IdTipoMovimiento = Convert.ToByte(fila["IdTipoMovimiento"]),
+            Movimiento = Convert.ToString(fila["Movimiento"]) ?? string.Empty
+        };
     }
 
     public void Update(byte clave, ActualizarMovimiento registro)
     {
-        string cadena = configuration.GetConnectionString("ConexionPAEC")
-            ?? throw new InvalidOperationException("No se encontró la cadena de conexión ConexionPAEC");
+        EjecutarConsulta("ActualizarMovimientos",
+            new SqlParameter("@IdTipoMovimiento", SqlDbType.TinyInt) { Value = clave },
+            new SqlParameter("@Movimiento", SqlDbType.VarChar, 50) { Value = registro.Movimiento });
+    }
 
-        using (SqlConnection conexion = new SqlConnection(cadena))
-        {
-            using (SqlCommand comando = new SqlCommand("ActualizarMovimientos", conexion))
-            {
-                comando.CommandType = CommandType.StoredProcedure;
-
-                comando.Parameters.Add("@IdTipoMovimiento", SqlDbType.TinyInt).Value = clave;
-                comando.Parameters.Add("@Movimiento", SqlDbType.VarChar, 50).Value = registro.Movimiento;
-
-                conexion.Open();
-
-                comando.ExecuteNonQuery();
-            }
-        }
+    public void Delete(byte clave)
+    {
+        EjecutarConsulta("EliminarMovimientos",
+            new SqlParameter("@IdTipoMovimiento", SqlDbType.TinyInt) { Value = clave });
     }
 }

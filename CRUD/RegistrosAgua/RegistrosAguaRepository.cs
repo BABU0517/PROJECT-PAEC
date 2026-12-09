@@ -1,101 +1,57 @@
-using Microsoft.Extensions.Configuration;
+using CRUD;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System.Data;
 
 namespace CRUD.RegistrosAgua;
 
-public class RegistrosAguaRepository
+public class RegistrosAguaRepository : repository
 {
-    private readonly IConfiguration configuration;
+    public RegistrosAguaRepository(IConfiguration configuration) : base(configuration) { }
 
-    public RegistrosAguaRepository(IConfiguration configuration)
+    public void Create(CrearRegistro registro)
     {
-        this.configuration = configuration;
-    }
-
-    public int Create(CrearRegistro registro)
-    {
-        string cadena = configuration.GetConnectionString("ConexionPAEC")
-            ?? throw new InvalidOperationException("No se encontró la cadena de conexión ConexionPAEC");
-
-        using (SqlConnection conexion = new SqlConnection(cadena))
-        {
-            using (SqlCommand comando = new SqlCommand("CrearRegistrosAgua", conexion))
-            {
-                comando.CommandType = CommandType.StoredProcedure;
-
-                comando.Parameters.Add("@IdRegistro", SqlDbType.Int).Value = registro.Clave;
-                comando.Parameters.Add("@FechaRegistro", SqlDbType.DateTime).Value = registro.FechaRegistro;
-                comando.Parameters.Add("@CantidadLitros", SqlDbType.Int).Value = registro.CantidadLitros;
-                comando.Parameters.Add("@IdTipoMovimiento", SqlDbType.TinyInt).Value = registro.ClaveMovimiento;
-                comando.Parameters.Add("@NombreRegistrador", SqlDbType.VarChar, 200).Value = registro.NombreRegistrador;
-                comando.Parameters.Add("@IdEdificio", SqlDbType.Char, 2).Value = registro.ClaveEdificio;
-
-                conexion.Open();
-
-                return comando.ExecuteNonQuery();
-            }
-        }
+        EjecutarConsulta("CrearRegistrosAgua",
+            new SqlParameter("@IdRegistro", SqlDbType.Int) { Value = registro.Clave },
+            new SqlParameter("@FechaRegistro", SqlDbType.DateTime) { Value = registro.FechaRegistro },
+            new SqlParameter("@CantidadLitros", SqlDbType.Int) { Value = registro.CantidadLitros },
+            new SqlParameter("@IdTipoMovimiento", SqlDbType.TinyInt) { Value = registro.ClaveMovimiento },
+            new SqlParameter("@NombreRegistrador", SqlDbType.VarChar, 200) { Value = registro.NombreRegistrador },
+            new SqlParameter("@IdEdificio", SqlDbType.Char, 2) { Value = registro.ClaveEdificio });
     }
 
     public MostrarRegistro? Read(int clave)
     {
-        string cadena = configuration.GetConnectionString("ConexionPAEC")
-            ?? throw new InvalidOperationException("No se encontró la cadena de conexión ConexionPAEC");
+        DataTable tabla = ObtenerRegistros("LeerRegistrosAgua",
+            new SqlParameter("@IdRegistro", SqlDbType.Int) { Value = clave });
 
-        using (SqlConnection conexion = new SqlConnection(cadena))
+        if (tabla.Rows.Count == 0) return null;
+        DataRow fila = tabla.Rows[0];
+        return new MostrarRegistro
         {
-            using (SqlCommand comando = new SqlCommand("LeerRegistrosAgua", conexion))
-            {
-                comando.CommandType = CommandType.StoredProcedure;
-
-                comando.Parameters.Add("@IdRegistro", SqlDbType.Int).Value = clave;
-
-                conexion.Open();
-
-                using (SqlDataReader lector = comando.ExecuteReader())
-                {
-                    if (lector.Read())
-                    {
-                        return new MostrarRegistro
-                        {
-                            Clave = Convert.ToInt32(lector["IdRegistro"]),
-                            FechaRegistro = Convert.ToDateTime(lector["FechaRegistro"]),
-                            CantidadLitros = Convert.ToInt32(lector["CantidadLitros"]),
-                            ClaveMovimiento = Convert.ToByte(lector["IdTipoMovimiento"]),
-                            NombreRegistrador = lector["NombreRegistrador"].ToString()!,
-                            ClaveEdificio = lector["IdEdificio"].ToString()!
-                        };
-                    }
-                }
-            }
-        }
-
-        return null;
+            Clave = Convert.ToInt32(fila["IdRegistro"]),
+            FechaRegistro = Convert.ToDateTime(fila["FechaRegistro"]),
+            CantidadLitros = Convert.ToInt32(fila["CantidadLitros"]),
+            ClaveMovimiento = Convert.ToByte(fila["IdTipoMovimiento"]),
+            NombreRegistrador = Convert.ToString(fila["NombreRegistrador"]) ?? string.Empty,
+            ClaveEdificio = Convert.ToString(fila["IdEdificio"])?.Trim() ?? string.Empty
+        };
     }
 
     public void Update(int clave, ActualizarRegistro registro)
     {
-        string cadena = configuration.GetConnectionString("ConexionPAEC")
-            ?? throw new InvalidOperationException("No se encontró la cadena de conexión ConexionPAEC");
+        EjecutarConsulta("ActualizarRegistrosAgua",
+            new SqlParameter("@IdRegistro", SqlDbType.Int) { Value = clave },
+            new SqlParameter("@FechaRegistro", SqlDbType.DateTime) { Value = registro.FechaRegistro },
+            new SqlParameter("@CantidadLitros", SqlDbType.Int) { Value = registro.CantidadLitros },
+            new SqlParameter("@IdTipoMovimiento", SqlDbType.TinyInt) { Value = registro.ClaveMovimiento },
+            new SqlParameter("@NombreRegistrador", SqlDbType.VarChar, 200) { Value = registro.NombreRegistrador },
+            new SqlParameter("@IdEdificio", SqlDbType.Char, 2) { Value = registro.ClaveEdificio });
+    }
 
-        using (SqlConnection conexion = new SqlConnection(cadena))
-        {
-            using (SqlCommand comando = new SqlCommand("ActualizarRegistrosAgua", conexion))
-            {
-                comando.CommandType = CommandType.StoredProcedure;
-
-                comando.Parameters.Add("@IdRegistro", SqlDbType.Int).Value = clave;
-                comando.Parameters.Add("@FechaRegistro", SqlDbType.DateTime).Value = registro.FechaRegistro;
-                comando.Parameters.Add("@CantidadLitros", SqlDbType.Int).Value = registro.CantidadLitros;
-                comando.Parameters.Add("@IdTipoMovimiento", SqlDbType.TinyInt).Value = registro.ClaveMovimiento;
-                comando.Parameters.Add("@NombreRegistrador", SqlDbType.VarChar, 200).Value = registro.NombreRegistrador;
-                comando.Parameters.Add("@IdEdificio", SqlDbType.Char, 2).Value = registro.ClaveEdificio;
-
-                conexion.Open();
-
-                comando.ExecuteNonQuery();
-            }
-        }
+    public void Delete(int clave)
+    {
+        EjecutarConsulta("EliminarRegistrosAgua",
+            new SqlParameter("@IdRegistro", SqlDbType.Int) { Value = clave });
     }
 }
