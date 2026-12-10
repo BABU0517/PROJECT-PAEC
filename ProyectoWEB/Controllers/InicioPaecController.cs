@@ -7,6 +7,6 @@ public class InicioPaecController : Controller
     [Route("Dashboard")]
     public IActionResult InicioDashboard()
     {
-        return Ok("Hola");
+        return RedirectToAction("Control", "Panel");
     }
 }
