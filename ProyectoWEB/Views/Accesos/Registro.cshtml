@@ -289,7 +289,14 @@
 
     <script>
         function seleccionarRol(rol) {
-            alert("Acceso seleccionado: " + rol);
+            const rutas = {
+                "Administrador": '@Url.Action("PerfilAdmin", "Accesos")',
+                "Personal de mantenimiento": '@Url.Action("PerfilMantenimiento", "Accesos")',
+                "Usuario": '@Url.Action("PerfilUsuario", "Accesos")'
+            };
+
+            const destino = rutas[rol];
+            if (destino) window.location.assign(destino);
         }
     </script>
 </body>

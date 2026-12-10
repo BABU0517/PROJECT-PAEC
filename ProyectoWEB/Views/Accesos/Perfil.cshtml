@@ -396,10 +396,10 @@
         </div>
 
         <nav class="nav-menu">
-            <a href="#inicio" class="nav-btn">INICIO</a>
-            <a href="#historial" class="nav-btn">HISTORIAL</a>
-            <a href="#perfil" class="nav-btn active">PERFIL</a>
-            <a href="#registro" class="nav-btn">REGISTRO DE AGUA</a>
+            <a asp-controller="Home" asp-action="Index" class="nav-btn">INICIO</a>
+            <a asp-controller="Panel" asp-action="Control" class="nav-btn">HISTORIAL</a>
+            <a asp-controller="Accesos" asp-action="Perfil" class="nav-btn active" aria-current="page">PERFIL</a>
+            <a asp-controller="RegistroDatos" asp-action="Formulario" class="nav-btn">REGISTRO DE AGUA</a>
         </nav>
     </aside>
 

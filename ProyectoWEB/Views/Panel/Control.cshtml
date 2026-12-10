@@ -1,148 +1,174 @@
 @{
-    ViewData["Title"] = "Panel de control de agua";
+    ViewData["Title"] = "Dashboard 360 - Capacidad de Captación";
 }
 
 <link rel="stylesheet" href="~/css/agua.css" />
 
-<h1>Panel de control de agua</h1>
-<p>Estadísticas de consumo de agua</p>
+<div class="dashboard">
+    <header class="encabezado">
+        <div>
+            <h1>DASHBOARD 360</h1>
+            <p>Vaquita Marina: Cada gota cuenta</p>
+        </div>
+        <a class="btn btn-primary" asp-controller="RegistroDatos" asp-action="Formulario">Registrar datos</a>
+    </header>
 
-<hr />
+    <nav class="pestanas" aria-label="Navegación del dashboard">
+        <a class="pestana" asp-controller="Panel" asp-action="Control" aria-current="page">Capacidad de Captación</a>
+        <a class="pestana inactiva" asp-controller="Home" asp-action="Index">Resumen general</a>
+    </nav>
 
-<h2>Resumen de agua</h2>
+    <main class="contenido">
+        <section class="historial">
+            <h2>Registro Bimestral</h2>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mes</th>
+                            <th>Días</th>
+                            <th>Promedio diario</th>
+                            <th>Total mensual</th>
+                            <th>Promedio semanal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Octubre 2026</td>
+                            <td>22 días</td>
+                            <td>2,780 L / día</td>
+                            <td>61,160 litros</td>
+                            <td>13,900 litros</td>
+                        </tr>
+                        <tr>
+                            <td>Noviembre 2026</td>
+                            <td>19 días</td>
+                            <td>2,310 L / día</td>
+                            <td>43,890 litros</td>
+                            <td>11,570 litros</td>
+                        </tr>
+                        <tr class="total">
+                            <td>Total bimestre</td>
+                            <td>41 días</td>
+                            <td>2,561 L / día</td>
+                            <td>105,050 litros</td>
+                            <td>12,735 litros</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-<p><strong>Litros recuperados:</strong> 1,250 L</p>
-<p><strong>Litros almacenados:</strong> 850 L</p>
-<p><strong>Litros enviados al huerto:</strong> 400 L</p>
-<p><strong>Total de agua aprovechada:</strong> 2,500 L</p>
+        <section class="tarjetas" aria-label="Indicadores del periodo">
+            <div class="tarjeta">
+                <h3>Último registro</h3>
+                <p class="cantidad">12/11/2026</p>
+                <span>Fecha del último movimiento</span>
+            </div>
+            <div class="tarjeta">
+                <p>💧</p>
+                <p class="cantidad">105,050</p>
+                <span>Litros recolectados en el bimestre</span>
+            </div>
+            <div class="tarjeta">
+                <p>📅</p>
+                <p class="cantidad">2,561 L</p>
+                <span>Promedio diario</span>
+            </div>
+            <div class="tarjeta">
+                <p>📈</p>
+                <p class="cantidad">12,735 L</p>
+                <span>Promedio semanal</span>
+            </div>
+        </section>
 
-<hr />
+        <section class="grafica">
+            <h2>Comparativo mensual</h2>
+            <div class="grafica-contenido">
+                <div class="titulo-eje">Litros</div>
+                <div class="eje-y">
+                    <span>60,000</span><span>50,000</span><span>40,000</span>
+                    <span>30,000</span><span>20,000</span><span>10,000</span><span>0</span>
+                </div>
+                <div class="barra" style="height: 180px;">
+                    61,160 litros
+                    <span>Octubre 2026</span>
+                </div>
+                <div class="barra noviembre" style="height: 129px;">
+                    43,890 litros
+                    <span>Noviembre 2026</span>
+                </div>
+            </div>
+        </section>
 
-<h2>Consumo por edificio</h2>
+        <section class="grafica">
+            <h2>Litros recolectados y enviados al huerto</h2>
+            <p>Comparación de agua por semana</p>
+            <canvas id="graficaBarras" aria-label="Gráfica de litros por semana"></canvas>
+        </section>
 
-<p>Edificio A: 800 L</p>
-<p>Edificio B: 650 L</p>
-<p>Edificio C: 450 L</p>
-<p>Edificio D: 550 L</p>
+        <section class="grafica">
+            <h2>Distribución del agua</h2>
+            <canvas id="graficaPastel" aria-label="Gráfica de distribución del agua"></canvas>
+        </section>
 
-<hr />
-
-<h2>Distribución del agua</h2>
-
-<p>Recuperada: 50%</p>
-<p>Almacenada: 34%</p>
-<p>Enviada al huerto: 16%</p>
-
-<hr />
-
-<h2>Agregar registro</h2>
-
-<form id="formRegistro">
-    <div>
-        <label for="fecha">Fecha:</label>
-        <input type="date" id="fecha" name="fecha" required />
-    </div>
-
-    <br />
-
-    <div>
-        <label for="edificio">Edificio:</label>
-        <select id="edificio" name="edificio" required>
-            <option value="">Selecciona un edificio</option>
-            <option value="Edificio A">Edificio A</option>
-            <option value="Edificio B">Edificio B</option>
-            <option value="Edificio C">Edificio C</option>
-            <option value="Edificio D">Edificio D</option>
-        </select>
-    </div>
-
-    <br />
-
-    <div>
-        <label for="movimiento">Movimiento:</label>
-        <select id="movimiento" name="movimiento" required>
-            <option value="">Selecciona un movimiento</option>
-            <option value="Recuperada">Recuperada</option>
-            <option value="Almacenada">Almacenada</option>
-            <option value="Enviada al huerto">Enviada al huerto</option>
-        </select>
-    </div>
-
-    <br />
-
-    <div>
-        <label for="litros">Litros:</label>
-        <input type="number"
-               id="litros"
-               name="litros"
-               min="1"
-               step="1"
-               required />
-    </div>
-
-    <br />
-
-    <button type="submit">Agregar registro</button>
-
-    <p id="mensaje" role="status"></p>
-</form>
-
-<hr />
-
-<h2>Registros recientes</h2>
-
-<div>
-    <label for="buscar">Buscar:</label>
-    <input type="search"
-           id="buscar"
-           placeholder="Escribe para buscar..." />
+        <section class="historial">
+            <h2>Historial de registros</h2>
+            <div class="tabla-contenedor">
+                <table class="tabla-registros">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo de movimiento</th>
+                            <th>Litros</th>
+                            <th>Edificio</th>
+                            <th>Persona que registró</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>12/11/2026</td><td>Envío al huerto</td><td>130 L</td><td>Edificio B</td><td>Laila</td></tr>
+                        <tr><td>09/11/2026</td><td>Recolección</td><td>350 L</td><td>Edificio B</td><td>Sofia</td></tr>
+                        <tr><td>05/11/2026</td><td>Envío al huerto</td><td>90 L</td><td>Edificio F</td><td>Fatima</td></tr>
+                        <tr><td>02/11/2026</td><td>Recolección</td><td>250 L</td><td>Edificio F</td><td>Ana</td></tr>
+                        <tr><td>29/10/2026</td><td>Recolección</td><td>350 L</td><td>Edificio C</td><td>Laura</td></tr>
+                        <tr><td>27/10/2026</td><td>Envío al huerto</td><td>100 L</td><td>Edificio E</td><td>Mariely</td></tr>
+                        <tr><td>22/10/2026</td><td>Recolección</td><td>200 L</td><td>Edificio B</td><td>Cesia</td></tr>
+                        <tr><td>19/10/2026</td><td>Envío al huerto</td><td>120 L</td><td>Edificio B</td><td>Nahomy</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 </div>
 
-<br />
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const graficaBarras = document.getElementById('graficaBarras');
+        if (graficaBarras && window.Chart) {
+            new Chart(graficaBarras, {
+                type: 'bar',
+                data: {
+                    labels: ['Semana 1 (19-23 oct)', 'Semana 2 (26-30 oct)', 'Semana 3 (2-6 nov)', 'Semana 4 (9-13 nov)'],
+                    datasets: [
+                        { label: 'Agua recolectada (L)', data: [200, 350, 250, 350], backgroundColor: '#4A90A4' },
+                        { label: 'Agua enviada al huerto (L)', data: [120, 100, 90, 130], backgroundColor: '#8BC7A5' }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
 
-<table>
-    <thead>
-        <tr>
-            <th>Fecha</th>
-            <th>Edificio</th>
-            <th>Movimiento</th>
-            <th>Litros</th>
-        </tr>
-    </thead>
-
-    <tbody id="filas">
-        <tr>
-            <td>2026-10-08</td>
-            <td>Edificio A</td>
-            <td>Recuperada</td>
-            <td>500</td>
-        </tr>
-
-        <tr>
-            <td>2026-10-08</td>
-            <td>Edificio B</td>
-            <td>Almacenada</td>
-            <td>350</td>
-        </tr>
-
-        <tr>
-            <td>2026-10-07</td>
-            <td>Edificio A</td>
-            <td>Enviada al huerto</td>
-            <td>200</td>
-        </tr>
-
-        <tr>
-            <td>2026-10-07</td>
-            <td>Edificio C</td>
-            <td>Recuperada</td>
-            <td>750</td>
-        </tr>
-    </tbody>
-</table>
-
-<p id="sinResultados" hidden>
-    No se encontraron registros.
-</p>
-
-<script src="~/js/agua.js"></script>
+        const graficaPastel = document.getElementById('graficaPastel');
+        if (graficaPastel && window.Chart) {
+            new Chart(graficaPastel, {
+                type: 'pie',
+                data: {
+                    labels: ['Agua almacenada', 'Agua enviada al huerto'],
+                    datasets: [{ data: [1150, 440], backgroundColor: ['#4A90A4', '#8BC7A5'] }]
+                },
+                options: { responsive: true }
+            });
+        }
+    </script>
+}
