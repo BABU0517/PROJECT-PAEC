@@ -27,45 +27,68 @@ public static class DashboardBuilder
         "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"
     };
 
-    public static DashboardViewModel Construir(IReadOnlyList<RegistroAguaDto> registros)
-    {
-        var vm = new DashboardViewModel();
-        if (registros.Count == 0) return vm;
+    
+public static DashboardViewModel Construir(IReadOnlyList<RegistroAguaDto> registros)
+{
+    var vm = new DashboardViewModel();
 
-        var ultima = registros.Max(r => r.FechaRegistro);
-        vm.UltimoRegistro = ultima;
-        vm.Ultimos = registros
-            .OrderByDescending(r => r.FechaRegistro).ThenByDescending(r => r.Clave)
-            .Take(10).ToList();
+    if (registros.Count == 0) return vm;
 
-        var finMes = new DateTime(ultima.Year, ultima.Month, 1);
-        var inicioMes = finMes.AddMonths(-1);
-        var inicioBimestre = inicioMes;
-        var finBimestre = finMes.AddMonths(1); // exclusivo
+    var ultima = registros.Max(r => r.FechaRegistro);
+    vm.UltimoRegistro = ultima;
 
-        var delBimestre = registros
-            .Where(r => r.FechaRegistro >= inicioBimestre && r.FechaRegistro < finBimestre)
-            .ToList();
+    vm.Ultimos = registros
+        .OrderByDescending(r => r.FechaRegistro)
+        .ThenByDescending(r => r.Clave)
+        .Take(10)
+        .ToList();
 
-        foreach (var inicio in new[] { inicioMes, finMes })
+    // Obtener todos los registros de recolección.
+    var todasRecolecciones = registros
+        .Where(r => r.ClaveMovimiento == MovimientoRecoleccion)
+        .ToList();
+
+    // Agrupar por año y mes, mostrando solamente meses con captación.
+    var gruposMensuales = todasRecolecciones
+        .GroupBy(r => new
         {
-            var fin = inicio.AddMonths(1);
-            var recolecciones = delBimestre
-                .Where(r => r.ClaveMovimiento == MovimientoRecoleccion
-                            && r.FechaRegistro >= inicio && r.FechaRegistro < fin)
-                .ToList();
-            vm.Meses.Add(ResumirMes($"{Meses[inicio.Month - 1]} {inicio.Year}", recolecciones));
-        }
+            r.FechaRegistro.Year,
+            r.FechaRegistro.Month
+        })
+        .OrderBy(g => g.Key.Year)
+        .ThenBy(g => g.Key.Month)
+        .ToList();
 
-        var todasRecolecciones = delBimestre.Where(r => r.ClaveMovimiento == MovimientoRecoleccion).ToList();
-        vm.Total = ResumirMes("Total bimestre", todasRecolecciones);
-        vm.TotalRecolectado = todasRecolecciones.Sum(r => r.CantidadLitros);
-        vm.TotalHuerto = delBimestre.Where(r => r.ClaveMovimiento == MovimientoHuerto).Sum(r => r.CantidadLitros);
+    foreach (var grupo in gruposMensuales)
+    {
+        var nombreMes = $"{Meses[grupo.Key.Month - 1]} {grupo.Key.Year}";
 
-        vm.EjeMaximo = EjeMaximo(vm.Meses.Max(m => m.TotalLitros));
-        vm.Semanas = AgruparPorSemana(delBimestre);
-        return vm;
+        vm.Meses.Add(
+            ResumirMes(nombreMes, grupo.ToList())
+        );
     }
+
+    // Calcular totales de todos los registros.
+    vm.Total = ResumirMes("Total general", todasRecolecciones);
+
+    vm.TotalRecolectado = todasRecolecciones
+        .Sum(r => r.CantidadLitros);
+
+    vm.TotalHuerto = registros
+        .Where(r => r.ClaveMovimiento == MovimientoHuerto)
+        .Sum(r => r.CantidadLitros);
+
+    // Configurar eje de la gráfica.
+    vm.EjeMaximo = EjeMaximo(
+        vm.Meses.Any() ? vm.Meses.Max(m => m.TotalLitros) : 0
+    );
+
+    // Mantener los datos semanales.
+    vm.Semanas = AgruparPorSemana(registros.ToList());
+
+    return vm;
+}
+
 
     private static ResumenMensual ResumirMes(string nombre, List<RegistroAguaDto> recolecciones)
     {
