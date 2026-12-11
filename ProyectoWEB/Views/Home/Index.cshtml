@@ -1,134 +1,142 @@
- @{
-    ViewData["Title"] = "Panel de control de agua";
+
+@model ProyectoWEB.Models.DashboardViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Dashboard 360 - Capacidad de Captación";
+
+    var mx = CultureInfo.GetCultureInfo("es-MX");
+    string N(double v) => Math.Round(v).ToString("N0", mx);
+
+    var ejeMax = Model?.EjeMaximo > 0 ? Model.EjeMaximo : 6;
 }
 
 <link rel="stylesheet" href="~/css/agua.css" />
 
-<h1>Panel de control de agua</h1>
-<p>Estadísticas de consumo de agua</p>
+<div class="dashboard">
+    <header class="encabezado">
+        <div>
+            <h1>DASHBOARD 360</h1>
+            <p>Vaquita Marina: Cada gota cuenta</p>
+        </div>
+        <a class="btn btn-primary" asp-controller="RegistroDatos" asp-action="Formulario">Registrar datos</a>
+    </header>
 
-<hr />
+    <nav class="pestanas" aria-label="Navegación del dashboard">
+        <a class="pestana" asp-controller="Panel" asp-action="Control" aria-current="page">Capacidad de Captación</a>
+        <a class="pestana inactiva" asp-controller="Home" asp-action="Index">Resumen general</a>
+    </nav>
 
-<h2>Resumen de agua</h2>
+    <main class="contenido">
+        @if (Model.Error is not null)
+        {
+            <section class="historial">
+                <p role="alert" style="color:#b91c1c;font-weight:600;">@Model.Error</p>
+            </section>
+        }
+        else if (Model.SinDatos)
+        {
+            <section class="historial">
+                <h2>Aún no hay registros</h2>
+                <p>
+                    Guarde el primer registro desde
+                    <a asp-controller="RegistroDatos" asp-action="Formulario">Registrar datos</a>
+                    y el dashboard se llenará automáticamente.
+                </p>
+            </section>
+        }
+        else
+        {
+            <section class="historial">
+                <h2>Registro Bimestral</h2>
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mes</th>
+                                <th>Días</th>
+                                <th>Promedio diario</th>
+                                <th>Total mensual</th>
+                                <th>Promedio semanal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var m in Model.Meses)
+                            {
+                                <tr>
+                                    <td>@m.Mes</td>
+                                    <td>@m.Dias días</td>
+                                    <td>@N(m.PromedioDiario) L / día</td>
+                                    <td>@N(m.TotalLitros) litros</td>
+                                    <td>@N(m.PromedioSemanal) litros</td>
+                                </tr>
+                            }
+                            <tr class="total">
+                                <td>@Model.Total.Mes</td>
+                                <td>@Model.Total.Dias días</td>
+                                <td>@N(Model.Total.PromedioDiario) L / día</td>
+                                <td>@N(Model.Total.TotalLitros) litros</td>
+                                <td>@N(Model.Total.PromedioSemanal) litros</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-<p><strong>Litros recuperados:</strong> 1,250 L</p>
-<p><strong>Litros almacenados:</strong> 850 L</p>
-<p><strong>Litros enviados al huerto:</strong> 400 L</p>
-<p><strong>Total de agua aprovechada:</strong> 2,500 L</p>
+            <section class="tarjetas" aria-label="Indicadores del periodo">
+                <div class="tarjeta">
+                    <h3>Último registro</h3>
+                    <p class="cantidad">@Model.UltimoRegistro?.ToString("dd/MM/yyyy")</p>
+                    <span>Fecha del último movimiento</span>
+                </div>
 
-<hr />
+                <div class="tarjeta">
+                    <p>💧</p>
+                    <p class="cantidad">@N(Model.TotalRecolectado)</p>
+                    <span>Litros recolectados en el bimestre</span>
+                </div>
 
-<h2>Consumo por edificio</h2>
+                <div class="tarjeta">
+                    <p>📅</p>
+                    <p class="cantidad">@N(Model.Total.PromedioDiario) L</p>
+                    <span>Promedio diario</span>
+                </div>
 
-<p>Edificio A: 800 L</p>
-<p>Edificio B: 650 L</p>
-<p>Edificio C: 450 L</p>
-<p>Edificio D: 550 L</p>
+                <div class="tarjeta">
+                    <p>📈</p>
+                    <p class="cantidad">@N(Model.Total.PromedioSemanal) L</p>
+                    <span>Promedio semanal</span>
+                </div>
+            </section>
 
-<hr />
-
-<h2>Distribución del agua</h2>
-
-<p>Recuperada: 50%</p>
-<p>Almacenada: 34%</p>
-<p>Enviada al huerto: 16%</p>
-
-<hr />
-
-<h2>Agregar registro</h2>
-
-<form id="formRegistro" onsubmit="return false;">
-    <div>
-        <label for="fecha">Fecha:</label>
-        <input type="date" id="fecha" name="fecha" />
-    </div>
-
-    <br />
-
-    <div>
-        <label for="edificio">Edificio:</label>
-        <select id="edificio" name="edificio">
-            <option value="">Selecciona un edificio</option>
-            <option value="Edificio A">Edificio A</option>
-            <option value="Edificio B">Edificio B</option>
-            <option value="Edificio C">Edificio C</option>
-            <option value="Edificio D">Edificio D</option>
-        </select>
-    </div>
-
-    <br />
-
-    <div>
-        <label for="movimiento">Movimiento:</label>
-        <select id="movimiento" name="movimiento">
-            <option value="">Selecciona un movimiento</option>
-            <option value="Recuperada">Recuperada</option>
-            <option value="Almacenada">Almacenada</option>
-            <option value="Enviada al huerto">Enviada al huerto</option>
-        </select>
-    </div>
-
-    <br />
-
-    <div>
-        <label for="litros">Litros:</label>
-        <input type="number" id="litros" name="litros" min="1" step="1" />
-    </div>
-
-    <br />
-
-    <a class="btn btn-primary" asp-controller="RegistroDatos" asp-action="Formulario">Agregar registro</a>
-    <p id="mensaje"></p>
-</form>
-
-<hr />
-
-<h2>Registros recientes</h2>
-
-<div>
-    <label for="buscar">Buscar:</label>
-    <input type="search" id="buscar" placeholder="Escribe para buscar..." />
+            <section class="historial">
+                <h2>Historial de registros</h2>
+                <div class="tabla-contenedor">
+                    <table class="tabla-registros">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Tipo de movimiento</th>
+                                <th>Litros</th>
+                                <th>Edificio</th>
+                                <th>Persona que registró</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Model.Ultimos)
+                            {
+                                <tr>
+                                    <td>@r.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                                    <td>@r.Movimiento</td>
+                                    <td>@N(r.CantidadLitros) L</td>
+                                    <td>@r.Edificio</td>
+                                    <td>@r.NombreRegistrador</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        }
+    </main>
 </div>
-
-<br />
-
-<table>
-    <thead>
-        <tr>
-            <th>Fecha</th>
-            <th>Edificio</th>
-            <th>Movimiento</th>
-            <th>Litros</th>
-        </tr>
-    </thead>
-    <tbody id="filas">
-        <tr>
-            <td>2026-10-08</td>
-            <td>Edificio A</td>
-            <td>Recuperada</td>
-            <td>500</td>
-        </tr>
-        <tr>
-            <td>2026-10-08</td>
-            <td>Edificio B</td>
-            <td>Almacenada</td>
-            <td>350</td>
-        </tr>
-        <tr>
-            <td>2026-10-07</td>
-            <td>Edificio A</td>
-            <td>Enviada al huerto</td>
-            <td>200</td>
-        </tr>
-        <tr>
-            <td>2026-10-07</td>
-            <td>Edificio C</td>
-            <td>Recuperada</td>
-            <td>750</td>
-        </tr>
-    </tbody>
-</table>
-
-<p id="sinResultados" hidden>
-    No se encontraron registros.
-</p>

@@ -1,11 +1,7 @@
 @model ProyectoWEB.Models.DashboardViewModel
-@using System.Globalization
+
 @{
-    ViewData["Title"] = "Dashboard 360 - Capacidad de Captación";
-    var mx = CultureInfo.GetCultureInfo("es-MX");
-    string N(double v) => Math.Round(v).ToString("N0", mx);
-    var ejeMax = Model.EjeMaximo > 0 ? Model.EjeMaximo : 6;
-    const int altoGrafica = 180;
+    ViewData["Title"] = "Gráficas - Dashboard 360";
 }
 
 <link rel="stylesheet" href="~/css/agua.css" />
@@ -24,94 +20,32 @@
         <a class="pestana inactiva" asp-controller="Home" asp-action="Index">Resumen general</a>
     </nav>
 
-    <main class="contenido">
-        @if (Model.Error is not null)
-        {
-            <section class="historial"><p role="alert" style="color:#b91c1c;font-weight:600;">@Model.Error</p></section>
-        }
-        else if (Model.SinDatos)
-        {
-            <section class="historial">
-                <h2>Aún no hay registros</h2>
-                <p>Guarde el primer registro desde <a asp-controller="RegistroDatos" asp-action="Formulario">Registrar datos</a> y el dashboard se llenará automáticamente.</p>
-            </section>
-        }
-        else
-        {
-        <section class="historial">
-            <h2>Registro Bimestral</h2>
-            <div class="tabla-contenedor">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Mes</th>
-                            <th>Días</th>
-                            <th>Promedio diario</th>
-                            <th>Total mensual</th>
-                            <th>Promedio semanal</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var m in Model.Meses)
-                        {
-                            <tr>
-                                <td>@m.Mes</td>
-                                <td>@m.Dias días</td>
-                                <td>@N(m.PromedioDiario) L / día</td>
-                                <td>@N(m.TotalLitros) litros</td>
-                                <td>@N(m.PromedioSemanal) litros</td>
-                            </tr>
-                        }
-                        <tr class="total">
-                            <td>@Model.Total.Mes</td>
-                            <td>@Model.Total.Dias días</td>
-                            <td>@N(Model.Total.PromedioDiario) L / día</td>
-                            <td>@N(Model.Total.TotalLitros) litros</td>
-                            <td>@N(Model.Total.PromedioSemanal) litros</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
 
-        <section class="tarjetas" aria-label="Indicadores del periodo">
-            <div class="tarjeta">
-                <h3>Último registro</h3>
-                <p class="cantidad">@Model.UltimoRegistro?.ToString("dd/MM/yyyy")</p>
-                <span>Fecha del último movimiento</span>
-            </div>
-            <div class="tarjeta">
-                <p>💧</p>
-                <p class="cantidad">@N(Model.TotalRecolectado)</p>
-                <span>Litros recolectados en el bimestre</span>
-            </div>
-            <div class="tarjeta">
-                <p>📅</p>
-                <p class="cantidad">@N(Model.Total.PromedioDiario) L</p>
-                <span>Promedio diario</span>
-            </div>
-            <div class="tarjeta">
-                <p>📈</p>
-                <p class="cantidad">@N(Model.Total.PromedioSemanal) L</p>
-                <span>Promedio semanal</span>
-            </div>
-        </section>
+    <main class="contenido">
 
         <section class="grafica">
             <h2>Comparativo mensual</h2>
             <div class="grafica-contenido">
                 <div class="titulo-eje">Litros</div>
                 <div class="eje-y">
+                    @{
+                        var ejeMax = Model.EjeMaximo > 0 ? Model.EjeMaximo : 6;
+                    }
                     @for (var i = 6; i >= 0; i--)
                     {
-                        <span>@N(ejeMax / 6.0 * i)</span>
+                        <span>@Math.Round(ejeMax / 6.0 * i).ToString("N0")</span>
                     }
                 </div>
+
                 @for (var i = 0; i < Model.Meses.Count; i++)
                 {
-                    var alto = (int)Math.Round((double)Model.Meses[i].TotalLitros / ejeMax * altoGrafica);
-                    <div class="barra @(i == 1 ? "noviembre" : "")" style="height: @(alto)px;">
-                        @N(Model.Meses[i].TotalLitros) litros
+                    var alto = ejeMax > 0
+                        ? (int)Math.Round((double)Model.Meses[i].TotalLitros / ejeMax * 180)
+                        : 0;
+
+                    <div class="barra @(i == 1 ? "noviembre" : "")"
+                         style="height: @(alto)px;">
+                        @Model.Meses[i].TotalLitros.ToString("N0") litros
                         <span>@Model.Meses[i].Mes</span>
                     </div>
                 }
@@ -129,73 +63,66 @@
             <canvas id="graficaPastel" aria-label="Gráfica de distribución del agua"></canvas>
         </section>
 
-        <section class="historial">
-            <h2>Historial de registros</h2>
-            <div class="tabla-contenedor">
-                <table class="tabla-registros">
-                    <thead>
-                        <tr>
-                            <th>Fecha</th>
-                            <th>Tipo de movimiento</th>
-                            <th>Litros</th>
-                            <th>Edificio</th>
-                            <th>Persona que registró</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var r in Model.Ultimos)
-                        {
-                            <tr>
-                                <td>@r.FechaRegistro.ToString("dd/MM/yyyy")</td>
-                                <td>@r.Movimiento</td>
-                                <td>@N(r.CantidadLitros) L</td>
-                                <td>@r.Edificio</td>
-                                <td>@r.NombreRegistrador</td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        </section>
-        }
     </main>
 </div>
 
 @section Scripts {
-    @if (Model.Error is null && !Model.SinDatos)
-    {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <script>
         const etiquetasSemanas = @Json.Serialize(Model.Semanas.Select(x => x.Etiqueta));
         const recolectados = @Json.Serialize(Model.Semanas.Select(x => x.Recolectados));
         const huerto = @Json.Serialize(Model.Semanas.Select(x => x.Huerto));
 
         const graficaBarras = document.getElementById('graficaBarras');
+
         if (graficaBarras && window.Chart) {
             new Chart(graficaBarras, {
                 type: 'bar',
                 data: {
                     labels: etiquetasSemanas,
                     datasets: [
-                        { label: 'Agua recolectada (L)', data: recolectados, backgroundColor: '#4A90A4' },
-                        { label: 'Agua enviada al huerto (L)', data: huerto, backgroundColor: '#8BC7A5' }
+                        {
+                            label: 'Agua recolectada (L)',
+                            data: recolectados,
+                            backgroundColor: '#4A90A4'
+                        },
+                        {
+                            label: 'Agua enviada al huerto (L)',
+                            data: huerto,
+                            backgroundColor: '#8BC7A5'
+                        }
                     ]
                 },
-                options: { responsive: true, maintainAspectRatio: false }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
             });
         }
 
         const graficaPastel = document.getElementById('graficaPastel');
+
         if (graficaPastel && window.Chart) {
             new Chart(graficaPastel, {
                 type: 'pie',
                 data: {
-                    labels: ['Agua recolectada', 'Agua enviada al huerto'],
-                    datasets: [{ data: [@Model.TotalRecolectado, @Model.TotalHuerto], backgroundColor: ['#4A90A4', '#8BC7A5'] }]
+                    labels: [
+                        'Agua recolectada',
+                        'Agua enviada al huerto'
+                    ],
+                    datasets: [{
+                        data: [
+                            @Model.TotalRecolectado,
+                            @Model.TotalHuerto
+                        ],
+                        backgroundColor: ['#4A90A4', '#8BC7A5']
+                    }]
                 },
-                options: { responsive: true }
+                options: {
+                    responsive: true
+                }
             });
         }
     </script>
-    }
 }
