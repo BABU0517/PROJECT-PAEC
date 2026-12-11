@@ -1,5 +1,11 @@
+@model ProyectoWEB.Models.DashboardViewModel
+@using System.Globalization
 @{
     ViewData["Title"] = "Dashboard 360 - Capacidad de Captación";
+    var mx = CultureInfo.GetCultureInfo("es-MX");
+    string N(double v) => Math.Round(v).ToString("N0", mx);
+    var ejeMax = Model.EjeMaximo > 0 ? Model.EjeMaximo : 6;
+    const int altoGrafica = 180;
 }
 
 <link rel="stylesheet" href="~/css/agua.css" />
@@ -19,6 +25,19 @@
     </nav>
 
     <main class="contenido">
+        @if (Model.Error is not null)
+        {
+            <section class="historial"><p role="alert" style="color:#b91c1c;font-weight:600;">@Model.Error</p></section>
+        }
+        else if (Model.SinDatos)
+        {
+            <section class="historial">
+                <h2>Aún no hay registros</h2>
+                <p>Guarde el primer registro desde <a asp-controller="RegistroDatos" asp-action="Formulario">Registrar datos</a> y el dashboard se llenará automáticamente.</p>
+            </section>
+        }
+        else
+        {
         <section class="historial">
             <h2>Registro Bimestral</h2>
             <div class="tabla-contenedor">
@@ -33,26 +52,22 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Octubre 2026</td>
-                            <td>22 días</td>
-                            <td>2,780 L / día</td>
-                            <td>61,160 litros</td>
-                            <td>13,900 litros</td>
-                        </tr>
-                        <tr>
-                            <td>Noviembre 2026</td>
-                            <td>19 días</td>
-                            <td>2,310 L / día</td>
-                            <td>43,890 litros</td>
-                            <td>11,570 litros</td>
-                        </tr>
+                        @foreach (var m in Model.Meses)
+                        {
+                            <tr>
+                                <td>@m.Mes</td>
+                                <td>@m.Dias días</td>
+                                <td>@N(m.PromedioDiario) L / día</td>
+                                <td>@N(m.TotalLitros) litros</td>
+                                <td>@N(m.PromedioSemanal) litros</td>
+                            </tr>
+                        }
                         <tr class="total">
-                            <td>Total bimestre</td>
-                            <td>41 días</td>
-                            <td>2,561 L / día</td>
-                            <td>105,050 litros</td>
-                            <td>12,735 litros</td>
+                            <td>@Model.Total.Mes</td>
+                            <td>@Model.Total.Dias días</td>
+                            <td>@N(Model.Total.PromedioDiario) L / día</td>
+                            <td>@N(Model.Total.TotalLitros) litros</td>
+                            <td>@N(Model.Total.PromedioSemanal) litros</td>
                         </tr>
                     </tbody>
                 </table>
@@ -62,22 +77,22 @@
         <section class="tarjetas" aria-label="Indicadores del periodo">
             <div class="tarjeta">
                 <h3>Último registro</h3>
-                <p class="cantidad">12/11/2026</p>
+                <p class="cantidad">@Model.UltimoRegistro?.ToString("dd/MM/yyyy")</p>
                 <span>Fecha del último movimiento</span>
             </div>
             <div class="tarjeta">
                 <p>💧</p>
-                <p class="cantidad">105,050</p>
+                <p class="cantidad">@N(Model.TotalRecolectado)</p>
                 <span>Litros recolectados en el bimestre</span>
             </div>
             <div class="tarjeta">
                 <p>📅</p>
-                <p class="cantidad">2,561 L</p>
+                <p class="cantidad">@N(Model.Total.PromedioDiario) L</p>
                 <span>Promedio diario</span>
             </div>
             <div class="tarjeta">
                 <p>📈</p>
-                <p class="cantidad">12,735 L</p>
+                <p class="cantidad">@N(Model.Total.PromedioSemanal) L</p>
                 <span>Promedio semanal</span>
             </div>
         </section>
@@ -87,17 +102,19 @@
             <div class="grafica-contenido">
                 <div class="titulo-eje">Litros</div>
                 <div class="eje-y">
-                    <span>60,000</span><span>50,000</span><span>40,000</span>
-                    <span>30,000</span><span>20,000</span><span>10,000</span><span>0</span>
+                    @for (var i = 6; i >= 0; i--)
+                    {
+                        <span>@N(ejeMax / 6.0 * i)</span>
+                    }
                 </div>
-                <div class="barra" style="height: 180px;">
-                    61,160 litros
-                    <span>Octubre 2026</span>
-                </div>
-                <div class="barra noviembre" style="height: 129px;">
-                    43,890 litros
-                    <span>Noviembre 2026</span>
-                </div>
+                @for (var i = 0; i < Model.Meses.Count; i++)
+                {
+                    var alto = (int)Math.Round((double)Model.Meses[i].TotalLitros / ejeMax * altoGrafica);
+                    <div class="barra @(i == 1 ? "noviembre" : "")" style="height: @(alto)px;">
+                        @N(Model.Meses[i].TotalLitros) litros
+                        <span>@Model.Meses[i].Mes</span>
+                    </div>
+                }
             </div>
         </section>
 
@@ -126,33 +143,42 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>12/11/2026</td><td>Envío al huerto</td><td>130 L</td><td>Edificio B</td><td>Laila</td></tr>
-                        <tr><td>09/11/2026</td><td>Recolección</td><td>350 L</td><td>Edificio B</td><td>Sofia</td></tr>
-                        <tr><td>05/11/2026</td><td>Envío al huerto</td><td>90 L</td><td>Edificio F</td><td>Fatima</td></tr>
-                        <tr><td>02/11/2026</td><td>Recolección</td><td>250 L</td><td>Edificio F</td><td>Ana</td></tr>
-                        <tr><td>29/10/2026</td><td>Recolección</td><td>350 L</td><td>Edificio C</td><td>Laura</td></tr>
-                        <tr><td>27/10/2026</td><td>Envío al huerto</td><td>100 L</td><td>Edificio E</td><td>Mariely</td></tr>
-                        <tr><td>22/10/2026</td><td>Recolección</td><td>200 L</td><td>Edificio B</td><td>Cesia</td></tr>
-                        <tr><td>19/10/2026</td><td>Envío al huerto</td><td>120 L</td><td>Edificio B</td><td>Nahomy</td></tr>
+                        @foreach (var r in Model.Ultimos)
+                        {
+                            <tr>
+                                <td>@r.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                                <td>@r.Movimiento</td>
+                                <td>@N(r.CantidadLitros) L</td>
+                                <td>@r.Edificio</td>
+                                <td>@r.NombreRegistrador</td>
+                            </tr>
+                        }
                     </tbody>
                 </table>
             </div>
         </section>
+        }
     </main>
 </div>
 
 @section Scripts {
+    @if (Model.Error is null && !Model.SinDatos)
+    {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
+        const etiquetasSemanas = @Json.Serialize(Model.Semanas.Select(x => x.Etiqueta));
+        const recolectados = @Json.Serialize(Model.Semanas.Select(x => x.Recolectados));
+        const huerto = @Json.Serialize(Model.Semanas.Select(x => x.Huerto));
+
         const graficaBarras = document.getElementById('graficaBarras');
         if (graficaBarras && window.Chart) {
             new Chart(graficaBarras, {
                 type: 'bar',
                 data: {
-                    labels: ['Semana 1 (19-23 oct)', 'Semana 2 (26-30 oct)', 'Semana 3 (2-6 nov)', 'Semana 4 (9-13 nov)'],
+                    labels: etiquetasSemanas,
                     datasets: [
-                        { label: 'Agua recolectada (L)', data: [200, 350, 250, 350], backgroundColor: '#4A90A4' },
-                        { label: 'Agua enviada al huerto (L)', data: [120, 100, 90, 130], backgroundColor: '#8BC7A5' }
+                        { label: 'Agua recolectada (L)', data: recolectados, backgroundColor: '#4A90A4' },
+                        { label: 'Agua enviada al huerto (L)', data: huerto, backgroundColor: '#8BC7A5' }
                     ]
                 },
                 options: { responsive: true, maintainAspectRatio: false }
@@ -164,11 +190,12 @@
             new Chart(graficaPastel, {
                 type: 'pie',
                 data: {
-                    labels: ['Agua almacenada', 'Agua enviada al huerto'],
-                    datasets: [{ data: [1150, 440], backgroundColor: ['#4A90A4', '#8BC7A5'] }]
+                    labels: ['Agua recolectada', 'Agua enviada al huerto'],
+                    datasets: [{ data: [@Model.TotalRecolectado, @Model.TotalHuerto], backgroundColor: ['#4A90A4', '#8BC7A5'] }]
                 },
                 options: { responsive: true }
             });
         }
     </script>
+    }
 }

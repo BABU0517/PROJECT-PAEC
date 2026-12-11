@@ -1,7 +1,17 @@
+using ProyectoWEB.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// Cliente HTTP hacia la API (guarda/lee en la base de datos).
+builder.Services.AddHttpClient<PaecApiClient>(cliente =>
+{
+    var url = builder.Configuration["Api:BaseUrl"] ?? "http://localhost:4000/";
+    cliente.BaseAddress = new Uri(url.EndsWith('/') ? url : url + "/");
+    cliente.Timeout = TimeSpan.FromSeconds(15);
+});
 
 var app = builder.Build();
 

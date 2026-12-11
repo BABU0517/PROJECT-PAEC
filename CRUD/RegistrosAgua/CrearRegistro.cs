@@ -4,7 +4,8 @@ namespace CRUD.RegistrosAgua;
 
 public class CrearRegistro : IValidatableObject
 {
-    [Range(1, int.MaxValue, ErrorMessage = "El identificador del registro debe ser mayor que cero.")]
+    /// <summary>0 (o ausente) = la base de datos genera el identificador.</summary>
+    [Range(0, int.MaxValue, ErrorMessage = "El identificador del registro no puede ser negativo.")]
     public int Clave { get; set; }
 
     public DateTime FechaRegistro { get; set; }

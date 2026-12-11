@@ -23,10 +23,14 @@ public class RegistrosAguaController : ControllerBase
         this.movimientosRepository = movimientosRepository;
     }
 
+    [HttpGet]
+    public IActionResult List() => Ok(registrosRepository.List());
+
     [HttpPost]
     public IActionResult Create([FromBody] CrearRegistro registro)
     {
-        if (registrosRepository.Read(registro.Clave) is not null)
+        // Clave = 0 -> la base de datos genera el identificador.
+        if (registro.Clave > 0 && registrosRepository.Read(registro.Clave) is not null)
             return Conflict(new { mensaje = "Ya existe un registro con ese identificador." });
 
         if (edificiosRepository.Read(registro.ClaveEdificio) is null)
@@ -35,8 +39,18 @@ public class RegistrosAguaController : ControllerBase
             ModelState.AddModelError(nameof(registro.ClaveMovimiento), "El tipo de movimiento indicado no existe.");
         if (!ModelState.IsValid) return ValidationProblem(ModelState);
 
-        registrosRepository.Create(registro);
-        return CreatedAtAction(nameof(Read), new { clave = registro.Clave }, new { Clave = registro.Clave });
+        int clave;
+        if (registro.Clave > 0)
+        {
+            registrosRepository.Create(registro);
+            clave = registro.Clave;
+        }
+        else
+        {
+            clave = registrosRepository.CreateAuto(registro);
+        }
+
+        return CreatedAtAction(nameof(Read), new { clave }, new { Clave = clave });
     }
 
     [HttpGet("{clave:int}")]

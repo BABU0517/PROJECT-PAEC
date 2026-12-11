@@ -10,6 +10,9 @@ public class MovimientosController : ControllerBase
     private readonly MovimientosRepository repository;
     public MovimientosController(MovimientosRepository repository) => this.repository = repository;
 
+    [HttpGet]
+    public IActionResult List() => Ok(repository.List());
+
     [HttpPost]
     public IActionResult Create([FromBody] CrearMovimiento registro)
     {

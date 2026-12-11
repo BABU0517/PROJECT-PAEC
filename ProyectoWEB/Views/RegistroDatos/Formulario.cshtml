@@ -1,3 +1,5 @@
+@model ProyectoWEB.Models.FormularioViewModel
+@using System.Globalization
 @{
     Layout = null;
 }
@@ -312,7 +314,7 @@
             background-color: #dadde2;
         }
 
- (max-width: 900px) {
+ @@media (max-width: 900px) {
             body {
                 flex-direction: column;
             }
@@ -322,7 +324,7 @@
             }
         }
 
-(max-width: 760px) {
+        @@media (max-width: 760px) {
             .form-grid,
             .filtros-grid {
                 grid-template-columns: 1fr;
@@ -383,14 +385,16 @@
                 </div>
 
                 <div class="bloque-cuerpo">
-                    <form id="formularioRegistro">
+                    <form id="formularioRegistro" novalidate>
                         <div class="form-grid">
                             <div class="campo">
                                 <label for="tipoMovimiento">Tipo de Movimiento</label>
                                 <select id="tipoMovimiento" required>
                                     <option value="">Seleccione una opción</option>
-                                    <option value="recolectada">Recolección</option>
-                                    <option value="huerto">Al huerto</option>
+                                    @foreach (var m in Model.Movimientos)
+                                    {
+                                        <option value="@m.IdTipoMovimiento">@m.Movimiento</option>
+                                    }
                                 </select>
                             </div>
 
@@ -403,23 +407,28 @@
                                 <label for="edificio">Edificio</label>
                                 <select id="edificio" required>
                                     <option value="">Seleccione un edificio</option>
-                                    <option value="Edificio A">Edificio A</option>
-                                    <option value="Edificio B">Edificio B</option>
-                                    <option value="Aulas">Aulas</option>
-                                    <option value="Huerto">Huerto</option>
+                                    @foreach (var e in Model.Edificios)
+                                    {
+                                        <option value="@e.IdEdificio">@e.Edificio</option>
+                                    }
                                 </select>
                             </div>
 
                             <div class="campo">
                                 <label for="persona">Registrado por</label>
-                                <input type="text" id="persona" placeholder="Ingresa tu nombre" required>
+                                <input type="text" id="persona" maxlength="200" placeholder="Ingresa tu nombre" required>
+                            </div>
+
+                            <div class="campo">
+                                <label for="fecha">Fecha</label>
+                                <input type="date" id="fecha" max="@DateTime.Today.ToString("yyyy-MM-dd")" value="@DateTime.Today.ToString("yyyy-MM-dd")" required>
                             </div>
                         </div>
 
-                        <button type="submit" class="btn-guardar">Guardar Registro</button>
+                        <button type="submit" class="btn-guardar" id="btnGuardar">Guardar Registro</button>
                     </form>
 
-                    <p id="mensajeValidacion" style="color: #b91c1c; font-size: 13px; margin: 8px 0 0;"></p>
+                    <p id="mensajeValidacion" role="alert" style="color: #b91c1c; font-size: 13px; margin: 8px 0 0;">@Model.Error</p>
                 </div>
             </section>
 
@@ -436,11 +445,10 @@
                             <label for="filtroFecha">Fecha</label>
                             <select id="filtroFecha">
                                 <option value="">Todas</option>
-                                <option value="2026-09-29">29/09/2026</option>
-                                <option value="2026-09-28">28/09/2026</option>
-                                <option value="2026-09-27">27/09/2026</option>
-                                <option value="2026-09-24">24/09/2026</option>
-                                <option value="2026-09-23">23/09/2026</option>
+                                @foreach (var f in Model.Registros.Select(r => r.FechaRegistro.Date).Distinct().OrderByDescending(d => d))
+                                {
+                                    <option value="@f.ToString("yyyy-MM-dd")">@f.ToString("dd/MM/yyyy")</option>
+                                }
                             </select>
                         </div>
 
@@ -448,8 +456,10 @@
                             <label for="filtroMovimiento">Tipo de movimiento</label>
                             <select id="filtroMovimiento">
                                 <option value="">Todos</option>
-                                <option value="recolectada">Recolección</option>
-                                <option value="huerto">Al huerto</option>
+                                @foreach (var m in Model.Movimientos)
+                                {
+                                    <option value="@m.IdTipoMovimiento">@m.Movimiento</option>
+                                }
                             </select>
                         </div>
 
@@ -457,10 +467,10 @@
                             <label for="filtroEdificio">Edificio</label>
                             <select id="filtroEdificio">
                                 <option value="">Todos</option>
-                                <option value="Aulas">Aulas</option>
-                                <option value="Huerto">Huerto</option>
-                                <option value="Edificio A">Edificio A</option>
-                                <option value="Edificio B">Edificio B</option>
+                                @foreach (var e in Model.Edificios)
+                                {
+                                    <option value="@e.IdEdificio">@e.Edificio</option>
+                                }
                             </select>
                         </div>
 
@@ -468,9 +478,10 @@
                             <label for="filtroPersona">Registrado por</label>
                             <select id="filtroPersona">
                                 <option value="">Todos</option>
-                                <option value="María López">María López</option>
-                                <option value="Ana Pérez">Ana Pérez</option>
-                                <option value="Carlos Ruiz">Carlos Ruiz</option>
+                                @foreach (var p in Model.Registros.Select(r => r.NombreRegistrador).Distinct().OrderBy(n => n))
+                                {
+                                    <option value="@p">@p</option>
+                                }
                             </select>
                         </div>
                     </div>
@@ -486,51 +497,20 @@
                                     <th>Registrado por</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-29" data-registrado="María López">
-                                    <td>29/09/2026</td>
-                                    <td>Recolección</td>
-                                    <td>320 L</td>
-                                    <td>Aulas</td>
-                                    <td>María López</td>
-                                </tr>
-                                <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-28" data-registrado="Ana Pérez">
-                                    <td>28/09/2026</td>
-                                    <td>Al huerto</td>
-                                    <td>540 L</td>
-                                    <td>Huerto</td>
-                                    <td>Ana Pérez</td>
-                                </tr>
-                                <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-27" data-registrado="Ana Pérez">
-                                    <td>27/09/2026</td>
-                                    <td>Al huerto</td>
-                                    <td>180 L</td>
-                                    <td>Huerto</td>
-                                    <td>Ana Pérez</td>
-                                </tr>
-                                <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-29" data-registrado="Carlos Ruiz">
-                                    <td>29/09/2026</td>
-                                    <td>Recolección</td>
-                                    <td>320 L</td>
-                                    <td>Aulas</td>
-                                    <td>Carlos Ruiz</td>
-                                </tr>
-                                <tr class="filaRegistro" data-edificio="Huerto" data-tipo="huerto" data-fecha="2026-09-24" data-registrado="María López">
-                                    <td>24/09/2026</td>
-                                    <td>Al huerto</td>
-                                    <td>600 L</td>
-                                    <td>Huerto</td>
-                                    <td>María López</td>
-                                </tr>
-                                <tr class="filaRegistro" data-edificio="Aulas" data-tipo="recolectada" data-fecha="2026-09-23" data-registrado="Carlos Ruiz">
-                                    <td>23/09/2026</td>
-                                    <td>Recolección</td>
-                                    <td>150 L</td>
-                                    <td>Aulas</td>
-                                    <td>Carlos Ruiz</td>
-                                </tr>
+                            <tbody id="cuerpoHistorial">
+                                @foreach (var r in Model.Registros)
+                                {
+                                    <tr class="filaRegistro" data-edificio="@r.ClaveEdificio" data-tipo="@r.ClaveMovimiento" data-fecha="@r.FechaRegistro.ToString("yyyy-MM-dd")" data-registrado="@r.NombreRegistrador">
+                                        <td>@r.FechaRegistro.ToString("dd/MM/yyyy")</td>
+                                        <td>@r.Movimiento</td>
+                                        <td>@r.CantidadLitros.ToString("N0", CultureInfo.GetCultureInfo("es-MX")) L</td>
+                                        <td>@r.Edificio</td>
+                                        <td>@r.NombreRegistrador</td>
+                                    </tr>
+                                }
                             </tbody>
                         </table>
+                        <p id="sinRegistros" style="text-align:center;margin:10px 0 0;" @(Model.Registros.Count > 0 ? "hidden" : "")>No hay registros todavía.</p>
                     </div>
                 </div>
             </section>
@@ -538,6 +518,7 @@
         </main>
     </div>
 
+    <script src="~/js/registro.js" asp-append-version="true"></script>
 </body>
 
 </html>

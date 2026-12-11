@@ -16,6 +16,16 @@ public class MovimientosRepository : repository
             new SqlParameter("@Movimiento", SqlDbType.VarChar, 50) { Value = registro.Movimiento });
     }
 
+    public List<MostrarMovimiento> List()
+    {
+        DataTable tabla = ObtenerRegistros("ListarMovimientos");
+        return tabla.Rows.Cast<DataRow>().Select(fila => new MostrarMovimiento
+        {
+            IdTipoMovimiento = Convert.ToByte(fila["IdTipoMovimiento"]),
+            Movimiento = Convert.ToString(fila["Movimiento"]) ?? string.Empty
+        }).ToList();
+    }
+
     public MostrarMovimiento? Read(byte clave)
     {
         DataTable tabla = ObtenerRegistros("MostrarMovimientos",

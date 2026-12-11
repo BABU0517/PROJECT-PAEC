@@ -51,6 +51,20 @@ La API está configurada para escuchar en `http://localhost:4000` y la interfaz 
 
 La API contiene operaciones POST, GET por identificador, PUT y DELETE para edificios, movimientos y registros de agua. La conexión requiere que SQL Server esté disponible, que exista la base de datos PAEC y que se hayan creado las tablas y procedimientos almacenados requeridos.
 
-**Pendiente de conectar la vista `RegistroDatos/Formulario` con la API:** los controles actuales usan nombres de edificios y tipos de movimiento como valores de texto, mientras que el CRUD requiere claves (`IdEdificio`, `IdTipoMovimiento`) y también un `IdRegistro` explícito. Además, la API actual ofrece lectura por identificador, no un listado general para llenar la tabla. No se asignaron claves arbitrarias ni se simuló una conexión a la base de datos.
+## Vista conectada a la base de datos
+
+Flujo: `Formulario` (navegador) -> `POST /RegistroDatos/Guardar` (ProyectoWEB) -> `POST /api/registrosagua` (API) -> procedimiento `CrearRegistrosAguaAuto` (SQL Server).
+
+- El formulario carga edificios y tipos de movimiento desde la BD (`GET /api/edificios`, `GET /api/movimientos`) y envía sus claves (`IdEdificio`, `IdTipoMovimiento`).
+- `IdRegistro` lo genera la BD (`MAX + 1` dentro de una transacción con bloqueo); la API acepta `Clave = 0` para esto.
+- El historial del formulario y el Dashboard (`/Panel/Control`) se leen con `GET /api/registrosagua` (join con nombres). Los cálculos están en `ProyectoWEB/Services/DashboardBuilder.cs`.
+- Dashboard: bimestre = los dos meses que terminan en el mes del último registro; recolección = movimiento 1, envío al huerto = movimiento 2; promedio semanal = promedio diario x 5.
+- La URL de la API se configura en `ProyectoWEB/appsettings.json` (`Api:BaseUrl`).
+
+### Orden para ponerlo a funcionar
+1. Crear tablas (`BASE DE DATOS/TABLAS`).
+2. Ejecutar `BaseDatos/Procedimientos_PAEC_SQLServer.sql` (incluye los procedimientos nuevos `Listar*` y `CrearRegistrosAguaAuto`).
+3. Ejecutar `BaseDatos/Datos_Iniciales_PAEC.sql` (catálogos). Opcional: `Datos_Prueba_Registros.sql`.
+4. Levantar la API y luego ProyectoWEB.
 
 Las pantallas de acceso actuales hacen validación de campos en el navegador y navegación de demostración; no implementan autenticación real.

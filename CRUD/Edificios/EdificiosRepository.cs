@@ -16,6 +16,16 @@ public class EdificiosRepository : repository
             new SqlParameter("@Edificio", SqlDbType.VarChar, 20) { Value = registro.Edificio });
     }
 
+    public List<MostrarEdificio> List()
+    {
+        DataTable tabla = ObtenerRegistros("ListarEdificios");
+        return tabla.Rows.Cast<DataRow>().Select(fila => new MostrarEdificio
+        {
+            IdEdificio = Convert.ToString(fila["IdEdificio"])?.Trim() ?? string.Empty,
+            Edificio = Convert.ToString(fila["Edificio"]) ?? string.Empty
+        }).ToList();
+    }
+
     public MostrarEdificio? Read(string clave)
     {
         DataTable tabla = ObtenerRegistros("MostrarEdificios",

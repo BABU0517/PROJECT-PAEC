@@ -10,6 +10,9 @@ public class EdificiosController : ControllerBase
     private readonly EdificiosRepository repository;
     public EdificiosController(EdificiosRepository repository) => this.repository = repository;
 
+    [HttpGet]
+    public IActionResult List() => Ok(repository.List());
+
     [HttpPost]
     public IActionResult Create([FromBody] CrearEdificio registro)
     {

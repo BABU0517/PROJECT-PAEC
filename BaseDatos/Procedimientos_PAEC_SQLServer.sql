@@ -157,3 +157,76 @@ BEGIN
     WHERE IdRegistro = @IdRegistro;
 END;
 GO
+
+/* =====================================================================
+   PROCEDIMIENTOS PARA CONECTAR LA VISTA (Formulario) Y EL DASHBOARD
+   ===================================================================== */
+
+-- Lista de edificios para llenar el <select> del formulario.
+CREATE OR ALTER PROCEDURE dbo.ListarEdificios
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT IdEdificio, Edificio
+    FROM dbo.Edificios
+    ORDER BY Edificio;
+END;
+GO
+
+-- Lista de tipos de movimiento para llenar el <select> del formulario.
+CREATE OR ALTER PROCEDURE dbo.ListarMovimientos
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT IdTipoMovimiento, Movimiento
+    FROM dbo.Movimientos
+    ORDER BY IdTipoMovimiento;
+END;
+GO
+
+-- Historial completo con nombres de edificio y movimiento (Formulario y Dashboard).
+CREATE OR ALTER PROCEDURE dbo.ListarRegistrosAgua
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT r.IdRegistro, r.FechaRegistro, r.CantidadLitros,
+           r.IdTipoMovimiento, m.Movimiento,
+           r.NombreRegistrador,
+           r.IdEdificio, e.Edificio
+    FROM dbo.RegistrosAgua r
+    INNER JOIN dbo.Movimientos m ON m.IdTipoMovimiento = r.IdTipoMovimiento
+    INNER JOIN dbo.Edificios   e ON e.IdEdificio = r.IdEdificio
+    ORDER BY r.FechaRegistro DESC, r.IdRegistro DESC;
+END;
+GO
+
+-- Inserta un registro generando el IdRegistro (la tabla no es IDENTITY).
+-- UPDLOCK + HOLDLOCK evitan que dos capturas simultaneas obtengan el mismo Id.
+-- Devuelve el Id generado.
+CREATE OR ALTER PROCEDURE dbo.CrearRegistrosAguaAuto
+    @FechaRegistro DATETIME,
+    @CantidadLitros INT,
+    @IdTipoMovimiento TINYINT,
+    @NombreRegistrador VARCHAR(200),
+    @IdEdificio CHAR(2)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+
+    BEGIN TRANSACTION;
+
+    DECLARE @IdRegistro INT =
+        (SELECT ISNULL(MAX(IdRegistro), 0) + 1
+         FROM dbo.RegistrosAgua WITH (UPDLOCK, HOLDLOCK));
+
+    INSERT INTO dbo.RegistrosAgua
+        (IdRegistro, FechaRegistro, CantidadLitros, IdTipoMovimiento, NombreRegistrador, IdEdificio)
+    VALUES
+        (@IdRegistro, @FechaRegistro, @CantidadLitros, @IdTipoMovimiento, @NombreRegistrador, @IdEdificio);
+
+    COMMIT TRANSACTION;
+
+    SELECT @IdRegistro AS IdRegistro;
+END;
+GO
